@@ -1,0 +1,10 @@
+{
+  "specVersion": 1,
+  "id": "sea-dlc",
+  "name": "门禁·海神资料片",
+  "version": "1.0.0",
+  "requires": { "packId": "capricorn" },
+  "sprites": "sprites/manifest.json",
+  "actions": "actions.json",
+  "story": "story.json"
+}

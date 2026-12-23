@@ -1,0 +1,81 @@
+name: 🐞 Bug report / 问题反馈
+description: 报告一个可复现的缺陷
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你的反馈！提交前请先搜索现有 Issue，确认不是重复问题。
+        涉及安全漏洞请不要在这里提交，按 [SECURITY.md](https://github.com/sokis/open-capripet/blob/main/SECURITY.md) 私密报告。
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，确认这不是重复问题。
+          required: true
+        - label: 我用的是最新发布版或最新 main 构建，并且问题仍可复现。
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 描述你看到的错误现象，以及你原本期待的结果。
+      placeholder: 期望……实际……
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 尽量给出最小、可重复的步骤。
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. ……
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 设置「关于小羯」或发布包名里可以看到版本号。
+      placeholder: "1.2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: 运行方式
+      options:
+        - GitHub Release 桌面包
+        - 本地源码构建（pnpm app:build）
+        - 开发模式（pnpm app:start）
+        - 其他
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请先移除 API Key、私人聊天内容、文件路径中的用户名等敏感信息。
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已确认上述内容不含 API Key、个人数据或敏感文件。
+          required: true

@@ -1,0 +1,7 @@
+{
+  "specVersion": 1,
+  "intro": "门禁用海神剧情。",
+  "steps": [
+    { "action": "seagate-act", "line": "海门开启。", "holdMs": 1200 }
+  ]
+}

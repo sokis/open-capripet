@@ -1,0 +1,67 @@
+node_modules/
+.pnpm-store/
+dist/
+release/
+*.tsbuildinfo
+.DS_Store
+.pnpm-debug.log
+
+# 凭据与本地环境：不要入库（环境变量模板用 .env.example）
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+*.ppk
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Source map 是构建产物，会把源码暴露出来，不入库
+*.map
+
+# 交付包是构建产物，不入库（由 pnpm app:build 生成）
+小羯桌宠.app/
+
+# Python 工具缓存
+__pycache__/
+*.pyc
+
+# capricorn 的 sheet 是 build_sprites.py 的可复现产物：
+# 本地保留以便打包直接复制；CI 上先跑 pnpm sprites:build。
+# manifest.json 必须入库；test-pixel 夹具的 PNG 也入库（门禁依赖）。
+
+# 本地 Python 环境（Pillow/numpy）
+.pet-venv/
+
+# 归档区：docs、notes、README 入库；大件只留磁盘
+.archive/backups/
+.archive/experiments/
+.archive/releases/
+
+# 根上不要使用或重建无点号的 archive/
+archive
+
+# 本机 CodeGraph 索引（不入库）
+.codegraph/
+
+# 本机 Agent 记忆与评论配置（不入库；已整理的记忆见 .archive/notes/memory/）
+.workbuddy/
+.impeccable/
+
+# 过程产出物统一放 work/（不入库；AI 生成、视频抽帧、实验、取证）
+work/
+
+# VitePress 本机缓存与构建产物（文档源文件和生成后的 USER_GUIDE.md 入库）
+docs/.vitepress/cache/
+docs/.vitepress/dist/

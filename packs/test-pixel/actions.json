@@ -1,0 +1,7 @@
+{
+  "specVersion": 1,
+  "actions": [
+    { "id": "drag", "label": "被拎起", "states": ["drag"], "tags": ["interaction"] },
+    { "id": "drop", "label": "放下", "states": ["drop"], "tags": ["interaction"] }
+  ]
+}

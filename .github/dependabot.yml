@@ -1,0 +1,59 @@
+version: 2
+
+# 只保留漏洞告警；版本升级会每周生成一堆 PR 分支，暂时关闭。
+# 需要恢复时，把各 ecosystem 的 open-pull-requests-limit 改回 5 / 3。
+updates:
+  # pnpm workspace 与 Electron runtime 共用根目录 lockfile
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # Electron 升级要先过打包硬闸门与全量门禁，由维护者手动评估
+      - dependency-name: "electron"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
+      - "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pip"
+    directory: "/tools"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+    labels:
+      - "dependencies"
+    groups:
+      python-tools:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

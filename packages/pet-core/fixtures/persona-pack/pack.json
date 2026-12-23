@@ -1,0 +1,87 @@
+{
+  "specVersion": 1,
+  "id": "persona-pack",
+  "name": "方块",
+  "version": "0.0.1",
+  "runtimeConfigVersion": 1,
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "sheet": "idle",
+      "fps": 8,
+      "loop": true,
+      "priority": 0,
+      "facing": "front",
+      "role": "idle"
+    },
+    "walk": {
+      "sheet": "walk",
+      "fps": 10,
+      "loop": true,
+      "priority": 1,
+      "facing": "front",
+      "role": "move"
+    },
+    "drag": {
+      "sheet": "drag",
+      "fps": 8,
+      "loop": true,
+      "priority": 8,
+      "facing": "front",
+      "role": "drag"
+    },
+    "drop": {
+      "sheet": "drop",
+      "fps": 8,
+      "loop": false,
+      "priority": 9,
+      "facing": "front",
+      "role": "drop",
+      "next": "idle"
+    }
+  },
+  "persona": {
+    "name": "方块",
+    "address": "主人",
+    "language": "zh",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dir": "persona"
+  },
+  "bubble": {
+    "enabled": true,
+    "showMs": 2500,
+    "typewriter": false,
+    "typeMs": 0
+  },
+  "viewSets": {
+    "enabled": false
+  },
+  "behaviors": {
+    "idleTimeoutSec": 0,
+    "idleBubbleSec": 0.5,
+    "sleepAutoWakeSec": 0,
+    "roam": {
+      "enabled": false
+    },
+    "micro": {
+      "enabled": false
+    },
+    "aware": {
+      "enabled": false
+    },
+    "mood": {
+      "enabled": false
+    },
+    "systemMonitor": {
+      "enabled": false
+    }
+  }
+}

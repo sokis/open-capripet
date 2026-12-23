@@ -1,0 +1,28 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vite + React 雪碧图素材台：真实消费 @xpet/pet-assets 生成的 atlas 与 manifest，用于动画预览、朝向核对、素材验收。",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@xpet/contracts": "workspace:*",
+    "@xpet/pet-spec": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

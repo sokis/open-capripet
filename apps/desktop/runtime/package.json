@@ -1,0 +1,32 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "capricorn-pet",
+  "productName": "小羯桌宠",
+  "version": "1.2.2",
+  "description": "摩羯座科技小羊 macOS 交互桌宠",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron ."
+  },
+  "devDependencies": {
+    "electron": "44.11.1",
+    "resedit-cli": "^3.1.1"
+  },
+  "dependencies": {
+    "@xpet/contracts": "workspace:*",
+    "@xpet/pet-action-catalog": "workspace:*",
+    "@xpet/pet-agent": "workspace:*",
+    "@xpet/pet-arbiter": "workspace:*",
+    "@xpet/pet-core": "workspace:*",
+    "@xpet/pet-intent-model": "workspace:*",
+    "@xpet/pet-kernel": "workspace:*",
+    "@xpet/pet-model-scheduler": "workspace:*",
+    "@xpet/pet-plugins": "workspace:*",
+    "@xpet/pet-policy": "workspace:*",
+    "@xpet/pet-render-util": "workspace:*",
+    "@xpet/pet-roam": "workspace:*",
+    "@xpet/pet-telemetry": "workspace:*",
+    "@xpet/pet-timing": "workspace:*",
+    "three": "^0.149.0"
+  }
+}

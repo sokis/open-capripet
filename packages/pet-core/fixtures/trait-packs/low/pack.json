@@ -1,0 +1,92 @@
+{
+  "specVersion": 1,
+  "id": "trait-low",
+  "name": "性格低",
+  "version": "0.0.1",
+  "runtimeConfigVersion": 1,
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "sheet": "idle",
+      "fps": 8,
+      "loop": true,
+      "priority": 0,
+      "facing": "front",
+      "role": "idle"
+    },
+    "walk": {
+      "sheet": "walk",
+      "fps": 10,
+      "loop": true,
+      "priority": 1,
+      "facing": "front",
+      "role": "move"
+    },
+    "drag": {
+      "sheet": "drag",
+      "fps": 8,
+      "loop": true,
+      "priority": 8,
+      "facing": "front",
+      "role": "drag"
+    },
+    "drop": {
+      "sheet": "drop",
+      "fps": 8,
+      "loop": false,
+      "priority": 9,
+      "facing": "front",
+      "role": "drop",
+      "next": "idle"
+    },
+    "sleep": {
+      "sheet": "sleep",
+      "fps": 4,
+      "loop": true,
+      "priority": 3,
+      "facing": "front"
+    }
+  },
+  "persona": {
+    "name": "性格低",
+    "language": "zh",
+    "dir": "persona"
+  },
+  "bubble": {
+    "enabled": false
+  },
+  "viewSets": {
+    "enabled": false
+  },
+  "behaviors": {
+    "idleTimeoutSec": 8,
+    "idleBubbleSec": 0,
+    "sleepAutoWakeSec": 0,
+    "roam": {
+      "enabled": false
+    },
+    "micro": {
+      "enabled": false
+    },
+    "aware": {
+      "enabled": false
+    },
+    "mood": {
+      "enabled": false
+    },
+    "systemMonitor": {
+      "enabled": false
+    }
+  },
+  "traits": {
+    "energy": 0.0,
+    "clinginess": 0.0,
+    "curiosity": 0.0,
+    "laziness": 0.0
+  }
+}

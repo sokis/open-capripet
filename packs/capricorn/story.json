@@ -1,0 +1,43 @@
+{
+  "specVersion": 2,
+  "id": "main",
+  "title": "小羯的一天",
+  "intro": "一只小羯在桌面上过完它的一天：醒过来、看你在忙什么、陪一会儿、再去转一圈。",
+  "beats": [
+    {
+      "id": "wake",
+      "lines": [
+        { "who": "narration", "text": "午后的光落在桌面上，尘埃慢慢沉下去。" },
+        { "who": "pet", "text": "……我睡了多久？" }
+      ],
+      "action": "rise", "holdMs": 2400
+    },
+    {
+      "id": "peek",
+      "lines": [
+        { "who": "pet", "text": "伸个懒腰，先看看你在忙什么。" },
+        { "who": "narration", "text": "它探了探头，尾巴轻轻摆了一下。" }
+      ],
+      "action": "look-away", "holdMs": 2600
+    },
+    {
+      "id": "nod",
+      "lines": [{ "who": "pet", "text": "这么多窗口，辛苦啦。" }],
+      "action": "nod", "holdMs": 2200
+    },
+    {
+      "id": "cheer",
+      "lines": [
+        { "who": "pet", "text": "忙完记得喝水——我盯着呢。" },
+        { "who": "narration", "text": "它把身子立起来，像是在给你打气。" }
+      ],
+      "action": "cheer", "holdMs": 2400
+    },
+    {
+      "id": "leave",
+      "lines": [{ "who": "pet", "text": "我去转一圈，一会儿回来。" }],
+      "action": "sink", "holdMs": 2600
+    }
+  ],
+  "end": { "lines": [{ "who": "narration", "text": "桌角安静下来，只剩风扇的声音。" }] }
+}

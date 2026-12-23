@@ -1,0 +1,15 @@
+{
+  "kind": "plugin",
+  "id": "event-relay",
+  "name": "事件转发",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [],
+  "permissions": [
+    "notify.bubble",
+    "kernel.events"
+  ],
+  "author": "小羯",
+  "description": "订阅 plugin.event-ping.ping，收到后让宠物冒泡。"
+}

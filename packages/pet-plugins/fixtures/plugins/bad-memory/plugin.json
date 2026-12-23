@@ -1,0 +1,9 @@
+{
+  "id": "bad-memory",
+  "name": "内存炸弹夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [],
+  "permissions": []
+}

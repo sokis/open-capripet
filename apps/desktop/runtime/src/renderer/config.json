@@ -1,0 +1,385 @@
+{
+  "version": 20,
+  "language": "zh",
+  "petName": "小羯",
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "fps": 15,
+      "loop": true,
+      "priority": 0,
+      "facing": "front"
+    },
+    "walk": {
+      "fps": 20,
+      "loop": true,
+      "priority": 1,
+      "moveSpeed": 48,
+      "facing": "left",
+      "swim": {
+        "stridePx": 22.8,
+        "strokesPerLoop": 12
+      },
+      "phase": {
+        "min": 0.62,
+        "max": 1.18
+      }
+    },
+    "drag": {
+      "fps": 16,
+      "loop": true,
+      "priority": 8,
+      "facing": "front"
+    },
+    "drop": {
+      "fps": 24,
+      "loop": false,
+      "priority": 9,
+      "next": "idle",
+      "facing": "front"
+    },
+    "sleep": {
+      "fps": 2,
+      "loop": true,
+      "priority": -1,
+      "facing": "front"
+    },
+    "greet": {
+      "fps": 18,
+      "loop": false,
+      "priority": 7,
+      "next": "idle",
+      "facing": "front"
+    },
+    "interact": {
+      "fps": 18,
+      "loop": false,
+      "priority": 6,
+      "next": "idle",
+      "facing": "front"
+    },
+    "crouch": {
+      "fps": 16,
+      "loop": false,
+      "priority": 3,
+      "next": "idle",
+      "facing": "front"
+    },
+    "cheer": {
+      "fps": 20,
+      "loop": false,
+      "priority": 3,
+      "next": "idle",
+      "facing": "front"
+    },
+    "land": {
+      "fps": 20,
+      "loop": false,
+      "priority": 3,
+      "next": "idle",
+      "facing": "front"
+    },
+    "look_left": {
+      "fps": 16,
+      "loop": false,
+      "priority": 2,
+      "next": "idle",
+      "facing": "front"
+    },
+    "look_right": {
+      "fps": 16,
+      "loop": false,
+      "priority": 2,
+      "next": "idle",
+      "facing": "front"
+    },
+    "rise": {
+      "fps": 16,
+      "loop": false,
+      "priority": 2,
+      "next": "idle",
+      "facing": "front"
+    },
+    "sink": {
+      "fps": 15,
+      "loop": false,
+      "priority": 2,
+      "next": "idle",
+      "facing": "front"
+    },
+    "dash": {
+      "fps": 22,
+      "loop": false,
+      "priority": 4,
+      "next": "walk",
+      "facing": "left",
+      "moveSpeed": 210,
+      "swim": {
+        "stridePx": 47.73,
+        "strokesPerLoop": 6.2
+      },
+      "phase": {
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "viewSets": {
+    "enabled": false,
+    "note": "【v16 已停用】v15 这五套视角是拿原画去做图生视频生成的，模型把角色重绘崩了：羊角断成悬空碎块、头部被削、鱼尾变纸片、带噪点。原画本身是好的，是我选错了生成方式。现在默认只用高质量原版 60 帧正面 walk，移动不再切换到崩坏素材。重做前必须过 tools/art_check.py 的角色完整性门禁，而不是只看帧间 diff。",
+    "sets": {
+      "front": {
+        "dir": "walk",
+        "label": "正面"
+      },
+      "side_r": {
+        "dir": "walk_side_r",
+        "label": "右侧面"
+      },
+      "side_l": {
+        "dir": "walk_side_l",
+        "label": "左侧面"
+      },
+      "q3_r": {
+        "dir": "walk_3q_r",
+        "label": "斜前右"
+      },
+      "q3_l": {
+        "dir": "walk_3q_l",
+        "label": "斜前左"
+      },
+      "back": {
+        "dir": "walk_back",
+        "label": "背面"
+      }
+    },
+    "rules": {
+      "note": "按真实移动方向的斜率切视角，阈值对应视角转角：0.14≈8°（纯侧面），0.47≈25°（3/4 斜侧），更陡才是背面/正面。这样绝大多数路段都在真实侧面与斜侧面之间，不会在浅斜线上忽然露出一张没有脸的后脑勺。向上(离开观众)=背面，向下(朝向观众)=正面。smooth 是一阶低通，dwellMs 防阈值边界反复横跳，不要调到 0。",
+      "sideMaxSlope": 0.14,
+      "q3MaxSlope": 0.47,
+      "smooth": 0.12,
+      "dwellMs": 160,
+      "crossfadeMs": 190
+    }
+  },
+  "bubble": {
+    "enabled": true,
+    "showMs": 2800,
+    "typewriter": true,
+    "typeMs": 26
+  },
+  "behaviors": {
+    "idleTimeoutSec": 180,
+    "idleBubbleSec": 12,
+    "sleepAutoWakeSec": 30,
+    "_removed_v21": "删掉三个假开关，杜绝『配置写了没生效』：screenEdge（边界行为由 stepPhysics/dash 触边硬编码实现，无模式切换）；flipOnWalkLeft（真源是 facing.mirrorOnMove）；persist（位置/尺寸/设置由主进程始终持久化，桌宠不该丢位置，无可关闭语义）。",
+    "transition": {
+      "type": "motion-compensated-warp + elastic-settle",
+      "renderer": "webgl2",
+      "settleMs": 100
+    },
+    "aware": {
+      "enabled": true,
+      "sampleMs": 50,
+      "radiusPx": 3.2,
+      "rushSpeed": 1.05,
+      "rushCooldownMs": 10000,
+      "stillMs": 11000,
+      "curiousCooldownMs": 30000,
+      "nudgeCooldownMs": 22000,
+      "longPressMs": 620,
+      "wheelCooldownMs": 300
+    },
+    "tech": {
+      "enabled": true,
+      "circuit": 1.0,
+      "nightTint": 1.0,
+      "tailSway": 1.0
+    },
+    "motion": {
+      "note": "运动控制器参数。位移只由 MOT.v 积分产生，动画读速度、不自造节奏。accelPx/brakePx 决定「起步有推劲、停下有惯性」；turnMs 是掉头刹停的兜底上限，正常会在 v<=8px/s 时先转身。",
+      "accelPx": 400,
+      "brakePx": 480,
+      "easeDist": 52,
+      "turnMs": 420,
+      "dashAccelPct": 0.22,
+      "dashDecelPct": 0.32,
+      "dashEndRatio": 0.45
+    },
+    "mood": {
+      "enabled": false,
+      "note": "【暂时冻结】v16 情绪总线的代码已就位，但美术问题未修完前先整体关闭，避免任何画面/运动变化干扰判断。开启时所有倍率从连续插值派生，不用标签硬切。",
+      "springMs": 1350,
+      "damping": 0.92,
+      "reportMs": 1000,
+      "actionCooldownMs": 9000,
+      "motion": {
+        "speed": [
+          0.6,
+          1.3
+        ],
+        "accel": [
+          0.72,
+          1.36
+        ],
+        "pulse": [
+          0.68,
+          1.38
+        ],
+        "rest": [
+          0.55,
+          1.65
+        ],
+        "dashChance": [
+          0.3,
+          1.55
+        ],
+        "lean": [
+          0.68,
+          1.42
+        ]
+      },
+      "visual": {
+        "breathFreq": [
+          0.62,
+          1.92
+        ],
+        "breathAmp": [
+          0.62,
+          1.55
+        ],
+        "bob": [
+          0.55,
+          1.7
+        ],
+        "fin": [
+          0.58,
+          1.65
+        ],
+        "glow": [
+          0.0,
+          0.52
+        ],
+        "rim": [
+          0.38,
+          1.0
+        ],
+        "warm": [
+          0.0,
+          1.0
+        ]
+      },
+      "micro": {
+        "interval": [
+          0.58,
+          1.68
+        ],
+        "blink": [
+          0.5,
+          1.85
+        ],
+        "poke": [
+          0.62,
+          1.4
+        ]
+      },
+      "actions": {
+        "_note": "只能是 animations 里真实存在的状态名。原先 nod/sigh/shake/flinch 是微动作名，解冻后会 setState 失败静默无声；v21 全部换成真实动画状态。动作池在 mood.enabled=false 冻结期不播放，仅保证配置自洽。",
+        "excited": [
+          "cheer",
+          "rise",
+          "land"
+        ],
+        "happy": [
+          "cheer",
+          "greet",
+          "rise"
+        ],
+        "focused": [
+          "look_left",
+          "look_right"
+        ],
+        "calm": [
+          "rise",
+          "sink",
+          "look_left"
+        ],
+        "tired": [
+          "sink",
+          "crouch"
+        ],
+        "stressed": [
+          "crouch",
+          "land",
+          "look_right"
+        ],
+        "low": [
+          "sink",
+          "crouch"
+        ]
+      }
+    },
+    "swim": {
+      "note": "v17 相位总线按素材实测重接：tools/stroke_profile.py 从原版 walk 的鱼尾质心自相关测得摆尾周期=5帧(4Hz)，而 v14 假设 30帧/次(0.67Hz)，差 6 倍，推进脉冲/前倾/起伏与画面里的尾巴各跑一套节奏。现在 strokeFrames=5、pulsePhase=4.66(与甩尾互相关)、stridePx=cruise*5/20=22.8，代入后动画播放速率恰好等于素材 20fps，不再被速度包络拉成慢动作或快进。",
+      "strokeFrames": 5,
+      "pulsePhase": 4.66,
+      "stridePx": 22.8,
+      "strokesPerLoop": 12,
+      "pulse": 0.2,
+      "bobAmp": 0.018,
+      "leanAmp": 0.1,
+      "stretchAmp": 0.038,
+      "finLag": 0.7,
+      "crossfadeMs": 190,
+      "poseSpring": 0.16
+    },
+    "roam": {
+      "enabled": true,
+      "restMs": 1600,
+      "maxLegMs": 7000,
+      "stepMin": 150,
+      "stepMax": 460,
+      "slopeMax": 0.55,
+      "speedScale": 1.9,
+      "pauseAfterInteractMs": 6000,
+      "edgePeekPx": 30,
+      "dashChance": 0.16
+    },
+    "micro": {
+      "enabled": true,
+      "intervalMs": [
+        1500,
+        3600
+      ],
+      "noRepeat": 4,
+      "chainMax": 3,
+      "idleActionMs": [
+        5500,
+        13000
+      ],
+      "boredAfterMs": 45000,
+      "quietHours": [
+        23,
+        6
+      ]
+    },
+    "systemMonitor": {
+      "enabled": true,
+      "intervalMs": 2000,
+      "busyCpuPct": 55,
+      "busyHoldMs": 6000,
+      "cooldownMs": 45000
+    },
+    "facing": {
+      "note": "v18：朝向标注必须服从 assets/pet-profile.json 的像素实测，不能靠感觉标。walk 尾-身=+23.47px、dash=+25.69px，即鱼尾偏右、头在左，素材实际朝左；以前误标 front，isFlipped 直接返回 false，往右漫游时角色仍朝左，看起来就是倒退。现在 walk/dash 统一标 left，共用同一套镜像规则：方向对了，切状态也不会硬跳。idle/drag 等居中素材保持 front。",
+      "profile": "packs/capricorn/source/pet-profile.json",
+      "mirrorOnMove": true,
+      "dashDrift": true
+    }
+  }
+}

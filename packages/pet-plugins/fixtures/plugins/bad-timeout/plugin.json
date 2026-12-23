@@ -1,0 +1,9 @@
+{
+  "id": "bad-timeout",
+  "name": "死循环夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [],
+  "permissions": []
+}

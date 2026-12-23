@@ -1,0 +1,9 @@
+{
+  "id": "bad-capability",
+  "name": "坏能力夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": ["tray.contribution"],
+  "permissions": ["notify.bubble"]
+}

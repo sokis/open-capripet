@@ -1,0 +1,197 @@
+{
+  "specVersion": 1,
+  "actions": [
+    {
+      "id": "cheer",
+      "label": "欢呼",
+      "states": [
+        "cheer"
+      ],
+      "tags": [
+        "click",
+        "ring"
+      ],
+      "intents": [
+        "celebrate",
+        "play",
+        "react_weather"
+      ],
+      "weight": 0.8,
+      "feedback": {
+        "effect": "novelty",
+        "strength": 0.6
+      },
+      "maxPerHour": 3,
+      "autonomous": true,
+      "when": {
+        "weather": [
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "look-away",
+      "label": "东张西望",
+      "states": [
+        "look_left",
+        "look_right"
+      ],
+      "tags": [
+        "click",
+        "ring"
+      ],
+      "intents": [
+        "seek",
+        "avoid",
+        "react_weather"
+      ],
+      "weight": 0.5,
+      "feedback": {
+        "effect": "novelty",
+        "strength": 0.4
+      },
+      "maxPerHour": 4,
+      "autonomous": true,
+      "when": {
+        "weather": [
+          "wind"
+        ]
+      }
+    },
+    {
+      "id": "rise",
+      "label": "起身",
+      "states": [
+        "rise"
+      ],
+      "intents": [
+        "play",
+        "celebrate"
+      ],
+      "weight": 0.6,
+      "feedback": {
+        "effect": "effort",
+        "strength": 0.5
+      },
+      "maxPerHour": 3
+    },
+    {
+      "id": "nod",
+      "label": "应答",
+      "states": [
+        "interact"
+      ],
+      "tags": [
+        "click",
+        "ring"
+      ],
+      "intents": [
+        "comfort",
+        "seek"
+      ],
+      "weight": 0.4,
+      "feedback": {
+        "effect": "comfort",
+        "strength": 0.5
+      },
+      "maxPerHour": 3
+    },
+    {
+      "id": "crouch",
+      "label": "蹲一下",
+      "states": [
+        "crouch"
+      ],
+      "tags": [
+        "click",
+        "ring"
+      ],
+      "intents": [
+        "react_weather",
+        "avoid",
+        "rest"
+      ],
+      "weight": 0.3,
+      "feedback": {
+        "effect": "relief",
+        "strength": 0.4
+      },
+      "maxPerHour": 2,
+      "autonomous": true,
+      "when": {
+        "weather": [
+          "storm"
+        ]
+      }
+    },
+    {
+      "id": "land",
+      "label": "落地",
+      "states": [
+        "land"
+      ]
+    },
+    {
+      "id": "greet",
+      "label": "打招呼",
+      "states": [
+        "greet"
+      ],
+      "tags": [
+        "click",
+        "notice",
+        "ring"
+      ],
+      "intents": [
+        "seek"
+      ],
+      "weight": 0.5,
+      "feedback": {
+        "effect": "comfort",
+        "strength": 0.5
+      },
+      "maxPerHour": 2
+    },
+    {
+      "id": "drag",
+      "label": "被拎起",
+      "states": [
+        "drag"
+      ],
+      "tags": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "drop",
+      "label": "放下",
+      "states": [
+        "drop"
+      ],
+      "tags": [
+        "interaction"
+      ]
+    },
+    {
+      "id": "sink",
+      "label": "下沉",
+      "states": [
+        "sink"
+      ],
+      "intents": [
+        "rest",
+        "react_weather"
+      ],
+      "feedback": {
+        "effect": "relief",
+        "strength": 0.4
+      },
+      "autonomous": true,
+      "when": {
+        "weather": [
+          "rain"
+        ]
+      }
+    }
+  ]
+}

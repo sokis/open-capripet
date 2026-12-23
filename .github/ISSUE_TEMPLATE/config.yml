@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 使用问题与讨论
+    url: https://github.com/sokis/open-capripet/discussions
+    about: 使用问题、插件或宠物包想法，欢迎到 Discussions 讨论。
+  - name: 💬 使用帮助与提问
+    url: https://github.com/sokis/open-capripet/blob/main/SUPPORT.md
+    about: 先看用户手册与常见入口说明，再决定要不要开 Issue。
+  - name: 🔐 私密报告安全漏洞
+    url: https://github.com/sokis/open-capripet/security/advisories/new
+    about: 请勿在公开 Issue 中披露漏洞细节。

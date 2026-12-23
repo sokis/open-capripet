@@ -1,0 +1,7 @@
+{
+  "specVersion": 1,
+  "id": "alt",
+  "name": "演示皮肤",
+  "sprites": "sprites/manifest.json",
+  "persona": "persona"
+}

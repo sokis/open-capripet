@@ -1,0 +1,9 @@
+{
+  "id": "bad-path",
+  "name": "坏路径夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "../evil.js",
+  "capabilities": [],
+  "permissions": []
+}

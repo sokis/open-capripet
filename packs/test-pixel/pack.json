@@ -1,0 +1,77 @@
+{
+  "kind": "pack",
+  "specVersion": 1,
+  "id": "test-pixel",
+  "name": "像素测试",
+  "version": "0.0.1",
+  "runtimeConfigVersion": 1,
+  "canvas": {
+    "width": 256,
+    "height": 256,
+    "scale": 0.5
+  },
+  "anchor": "feet-center",
+  "animations": {
+    "idle": {
+      "role": "idle",
+      "sheet": "idle",
+      "fps": 8,
+      "loop": true,
+      "priority": 0,
+      "facing": "front"
+    },
+    "walk": {
+      "role": "move",
+      "sheet": "walk",
+      "fps": 10,
+      "loop": true,
+      "priority": 1,
+      "facing": "front"
+    },
+    "drag": {
+      "role": "drag",
+      "sheet": "drag",
+      "fps": 8,
+      "loop": true,
+      "priority": 8,
+      "facing": "front"
+    },
+    "drop": {
+      "role": "drop",
+      "sheet": "drop",
+      "fps": 8,
+      "loop": false,
+      "priority": 9,
+      "next": "idle",
+      "facing": "front"
+    }
+  },
+  "persona": {
+    "name": "方块",
+    "language": "zh",
+    "dir": "persona"
+  },
+  "bubble": {
+    "enabled": false
+  },
+  "behaviors": {
+    "idleTimeoutSec": 0,
+    "micro": {
+      "enabled": false
+    },
+    "roam": {
+      "enabled": true,
+      "dashChance": 0.5,
+      "speedScale": 1
+    },
+    "mood": {
+      "enabled": false,
+      "actions": {
+        "happy": [
+          "cheer",
+          "greet"
+        ]
+      }
+    }
+  }
+}

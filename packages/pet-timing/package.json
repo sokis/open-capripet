@@ -1,0 +1,19 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-timing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "桌宠时间节奏纯函数：逐帧时长相位、节奏档位（renderer 消费）",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2020 --outfile=dist/pet-timing.js",
+    "vendor": "node ../../tools/build/vendor.mjs pet-timing",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "skin",
+  "specVersion": 1,
+  "id": "alt",
+  "name": "测试皮肤",
+  "sprites": "sprites/manifest.json"
+}

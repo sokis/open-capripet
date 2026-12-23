@@ -1,0 +1,9 @@
+{
+  "id": "bad-permission",
+  "name": "坏权限夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": ["fs.write"],
+  "permissions": ["fs.write"]
+}

@@ -1,0 +1,12 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-spec",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pet Pack / Skin / Env 规范：类型、校验与合并（无 fs 依赖）",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "@xpet/contracts": "workspace:*" },
+  "devDependencies": { "typescript": "^5.9.3" }
+}

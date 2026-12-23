@@ -1,0 +1,17 @@
+{
+  "kind": "plugin",
+  "id": "event-ping",
+  "name": "事件广播",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [
+    "tray.contribution"
+  ],
+  "permissions": [
+    "tray.contribution",
+    "kernel.events"
+  ],
+  "author": "小羯",
+  "description": "点击托盘项，向插件事件总线广播一个 plugin.event-ping.ping。"
+}

@@ -1,0 +1,2067 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "app.info",
+      "title": "应用信息",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool app.info",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "应用版本号"
+          },
+          "productName": {
+            "type": "string",
+            "description": "产品名（小羯桌宠）"
+          },
+          "userData": {
+            "type": "string",
+            "description": "数据目录路径（目录字符串，不含文件内容）"
+          }
+        }
+      }
+    },
+    {
+      "id": "logs.tail",
+      "title": "宿主日志尾部",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool logs.tail",
+      "params": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "integer",
+            "description": "返回的最大记录条数",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "filter": {
+            "type": "string",
+            "description": "只返回包含该子串的行（区分大小写）"
+          },
+          "raw": {
+            "type": "boolean",
+            "description": "保留原始路径，关闭默认脱敏",
+            "default": false
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "json",
+            "description": "日志行数组"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "是否因行数或 1MB 上限被截断"
+          }
+        }
+      }
+    },
+    {
+      "id": "pack.switch",
+      "title": "切换情境",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pack.write",
+      "cli": "pet-tool pack.switch --pack <id>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "packId": {
+            "type": "string",
+            "description": "目标包 id"
+          },
+          "skinId": {
+            "type": "string",
+            "description": "可选皮肤 id"
+          }
+        },
+        "required": [
+          "packId"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否切换成功"
+          }
+        }
+      },
+      "effects": [
+        "pack.switch"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "packs.list",
+      "title": "情境清单",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool packs.list",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "builtin": {
+            "type": "json",
+            "description": "随应用发布的包 id 数组"
+          },
+          "user": {
+            "type": "json",
+            "description": "用户目录 <userData>/packs 下的包 id 数组"
+          }
+        }
+      }
+    },
+    {
+      "id": "pet.follow",
+      "title": "跟随模式",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.follow --target cursor [--off]",
+      "params": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "目前只支持 cursor",
+            "enum": [
+              "cursor"
+            ]
+          },
+          "distance": {
+            "type": "number",
+            "description": "保持距离（0–400 像素）"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "false 表示停止跟随",
+            "default": true
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "effects": [
+        "pet.follow"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "pet.interact",
+      "title": "触发互动规则",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.interact --type click",
+      "params": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "click / custom",
+            "enum": [
+              "click",
+              "custom"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "effects": [
+        "pet.interact"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "pet.move",
+      "title": "移动到目标",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.move --x 900 --y 300",
+      "params": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "目标 x（屏幕坐标）"
+          },
+          "y": {
+            "type": "number",
+            "description": "目标 y（屏幕坐标）"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "effects": [
+        "pet.move"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "pet.pose",
+      "title": "播放状态",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.pose --state idle",
+      "params": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "包内状态 id"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "effects": [
+        "pet.pose"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "pet.query",
+      "title": "宠物感知快照",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool pet.query",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "pos": {
+            "type": "json",
+            "description": "{x,y} 屏幕坐标"
+          },
+          "state": {
+            "type": "string",
+            "description": "当前动画状态"
+          },
+          "display": {
+            "type": "json",
+            "description": "所在屏幕 bounds 与 workArea"
+          },
+          "cursor": {
+            "type": "json",
+            "description": "光标坐标"
+          },
+          "states": {
+            "type": "json",
+            "description": "可播放动画状态（含已启用 DLC）"
+          },
+          "actions": {
+            "type": "json",
+            "description": "动作目录 {id,label,states}（含已启用 DLC）"
+          }
+        }
+      }
+    },
+    {
+      "id": "pet.say",
+      "title": "让宠物说话",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.say --text \"…\"",
+      "params": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "要说的话（1–2000 字符）"
+          },
+          "tone": {
+            "type": "string",
+            "description": "语气",
+            "enum": [
+              "calm",
+              "curious",
+              "warn"
+            ]
+          },
+          "panel": {
+            "type": "boolean",
+            "description": "预留（M2 面板对话）；当前仍走气泡"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否显示"
+          }
+        }
+      },
+      "effects": [
+        "pet.say"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "pet.wander",
+      "title": "自主漫游开关",
+      "mode": "write",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pet.write",
+      "cli": "pet-tool pet.wander --intensity 0.6",
+      "params": {
+        "type": "object",
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "description": "0（静止）到 1",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "on": {
+            "type": "boolean",
+            "description": "false 表示停止自主漫游",
+            "default": true
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "effects": [
+        "pet.wander"
+      ],
+      "confirmation": "none",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "plugin.disable",
+      "title": "停用插件",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.plugin.write",
+      "cli": "pet-tool plugin.disable --id <pluginId>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否停用成功"
+          }
+        }
+      },
+      "effects": [
+        "plugin.disable"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "plugin.enable",
+      "title": "启用插件",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.plugin.write",
+      "cli": "pet-tool plugin.enable --id <pluginId>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否启用成功"
+          }
+        }
+      },
+      "effects": [
+        "plugin.enable"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "plugin.install",
+      "title": "安装插件",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.plugin.write",
+      "cli": "pet-tool plugin.install --source <path>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "插件目录或 zip 路径"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否安装成功"
+          },
+          "id": {
+            "type": "string",
+            "description": "安装后的插件 id"
+          }
+        }
+      },
+      "effects": [
+        "plugin.install"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "plugin.logs",
+      "title": "插件日志尾部",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool plugin.logs --id <pluginId>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件 id"
+          },
+          "lines": {
+            "type": "integer",
+            "description": "返回的最大记录条数",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件 id"
+          },
+          "lines": {
+            "type": "json",
+            "description": "日志行数组"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "是否因行数或 1MB 上限被截断"
+          }
+        }
+      }
+    },
+    {
+      "id": "plugin.uninstall",
+      "title": "卸载插件",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.plugin.write",
+      "cli": "pet-tool plugin.uninstall --id <pluginId>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否卸载成功"
+          }
+        }
+      },
+      "effects": [
+        "plugin.uninstall"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "plugins.list",
+      "title": "插件清单",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool plugins.list",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "plugins": {
+            "type": "json",
+            "description": "数组，元素 {id, name, version, enabled, builtin}"
+          }
+        }
+      }
+    },
+    {
+      "id": "settings.set",
+      "title": "修改用户设置",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.settings.write",
+      "cli": "pet-tool settings.set --key <key> --value <json>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "settings 中的键名"
+          },
+          "value": {
+            "type": "json",
+            "description": "新值（JSON）"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否写入成功"
+          }
+        }
+      },
+      "effects": [
+        "state.write"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "skin.swap",
+      "title": "切换皮肤",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.pack.write",
+      "cli": "pet-tool skin.swap --id <skinId>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "skinId": {
+            "type": "string",
+            "description": "皮肤 id；空值表示基础皮肤"
+          }
+        },
+        "required": [
+          "skinId"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否切换成功"
+          }
+        }
+      },
+      "effects": [
+        "skin.swap"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "state.get",
+      "title": "用户设置快照",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool state.get",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "json",
+            "description": "pet-state.json 的 settings 对象"
+          },
+          "rev": {
+            "type": "number",
+            "description": "状态修订号"
+          }
+        }
+      }
+    },
+    {
+      "id": "telemetry.config",
+      "title": "遥测配置",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool telemetry.config",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "description": "off / minimal / normal / debug"
+          },
+          "domains": {
+            "type": "json",
+            "description": "每域档位覆盖"
+          },
+          "focus": {
+            "type": "json",
+            "description": "带 until 的临时聚焦域，或 null"
+          },
+          "limits": {
+            "type": "json",
+            "description": "文件与记录上限"
+          },
+          "source": {
+            "type": "string",
+            "description": "file（读自配置文件）或 default（文件不存在）"
+          }
+        }
+      }
+    },
+    {
+      "id": "telemetry.config.set",
+      "title": "调整遥测强度",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.telemetry.write",
+      "cli": "pet-tool telemetry.config.set --patch <json>",
+      "params": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "json",
+            "description": "部分配置，支持 level / domains / focus / limits"
+          }
+        },
+        "required": [
+          "patch"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否写入成功"
+          }
+        }
+      },
+      "effects": [
+        "telemetry.config.write"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    },
+    {
+      "id": "telemetry.tail",
+      "title": "遥测尾部",
+      "mode": "read",
+      "status": "active",
+      "audience": [
+        "agent"
+      ],
+      "permission": null,
+      "cli": "pet-tool telemetry.tail --lines 100",
+      "params": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "integer",
+            "description": "返回的最大记录条数",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 500
+          },
+          "kind": {
+            "type": "string",
+            "description": "按记录类型过滤",
+            "enum": [
+              "metric",
+              "event"
+            ]
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "json",
+            "description": "已解析的 JSONL 记录数组"
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "是否因行数或 1MB 上限被截断"
+          }
+        }
+      }
+    },
+    {
+      "id": "tray.command",
+      "title": "托盘命令",
+      "mode": "write",
+      "status": "planned",
+      "audience": [
+        "agent"
+      ],
+      "permission": "agent.tray.write",
+      "cli": "pet-tool tray.command --command show",
+      "params": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "显示/隐藏/召回/切换/退出",
+            "enum": [
+              "show",
+              "hide",
+              "recall",
+              "toggle",
+              "quit"
+            ]
+          }
+        },
+        "required": [
+          "command"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否执行成功"
+          }
+        }
+      },
+      "effects": [
+        "tray.command"
+      ],
+      "confirmation": "required",
+      "auditEvent": "agent.tool"
+    }
+  ],
+  "pluginApi": [
+    {
+      "id": "ai.agent",
+      "permission": "ai.chat",
+      "title": "单会话 Agent（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "本轮 chat id（流式/结果回调回传用）"
+          },
+          "text": {
+            "type": "string",
+            "description": "本轮用户输入"
+          },
+          "system": {
+            "type": "string",
+            "description": "稳定人设/约定；只有它变化才重建 Agent"
+          },
+          "sections": {
+            "type": "json",
+            "description": "每轮动态上下文（memory / presence 等）；变化不重建 Agent"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否成功"
+          },
+          "text": {
+            "type": "string",
+            "description": "agent 最终回复"
+          }
+        }
+      },
+      "limits": "单会话、无会话列表；运行中再次发送串行排队；单请求 timeoutMs + 单轮 runTimeoutMs；可取消；工具由宿主执行；云端需显式同意",
+      "errors": [
+        "E_AI_DOWN",
+        "E_AI_TIMEOUT",
+        "E_AI_ABORTED",
+        "E_AI_NO_MODEL",
+        "E_AI_ENDPOINT",
+        "E_AI_CONSENT",
+        "E_AI_NO_KEY",
+        "E_AI_UNSUPPORTED"
+      ],
+      "builtinOnly": true
+    },
+    {
+      "id": "ai.chat",
+      "permission": "ai.chat",
+      "title": "模型对话（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "json",
+            "description": "OpenAI 风格消息数组，最多 40 条 / 64KB"
+          },
+          "tools": {
+            "type": "boolean",
+            "description": "true 时由宿主注入 active 的 pet.* 工具定义"
+          },
+          "model": {
+            "type": "string",
+            "description": "覆盖默认模型"
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否成功"
+          },
+          "text": {
+            "type": "string",
+            "description": "模型回复文本"
+          },
+          "toolCalls": {
+            "type": "json",
+            "description": "[{name, arguments}]"
+          }
+        }
+      },
+      "limits": "当前配置的模型（本机限 loopback；云端需显式同意）；单请求 timeoutMs；图片仅模型支持且 features.images 开启；响应 ≤8MB",
+      "errors": [
+        "E_AI_ENDPOINT",
+        "E_AI_CONSENT",
+        "E_AI_NO_KEY",
+        "E_AI_DOWN",
+        "E_AI_TIMEOUT",
+        "E_AI_AUTH",
+        "E_AI_QUOTA",
+        "E_AI_BLOCKED",
+        "E_AI_UNSUPPORTED"
+      ],
+      "builtinOnly": true
+    },
+    {
+      "id": "ai.status",
+      "permission": "ai.chat",
+      "title": "模型可用性（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否探测完成"
+          },
+          "ollama": {
+            "type": "boolean",
+            "description": "Ollama 是否在线"
+          },
+          "agent": {
+            "type": "boolean",
+            "description": "是否配置了 pi agent 端点"
+          },
+          "model": {
+            "type": "string",
+            "description": "默认模型"
+          },
+          "capabilities": {
+            "type": "json",
+            "description": "当前模型能力（tools / images / thinking / contextWindow）"
+          },
+          "runTimeoutMs": {
+            "type": "number",
+            "description": "单轮总预算"
+          }
+        }
+      },
+      "limits": "本机 Ollama 会探测 /api/tags（2s 超时）；云端不主动发请求",
+      "builtinOnly": true
+    },
+    {
+      "id": "events.emit",
+      "permission": "kernel.events",
+      "title": "发送插件事件",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "主题，必须匹配 plugin.*"
+          },
+          "payload": {
+            "type": "json",
+            "description": "事件负载"
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否发送成功"
+          }
+        }
+      },
+      "errors": [
+        "E_PLUGIN_TOPIC"
+      ]
+    },
+    {
+      "id": "events.on",
+      "permission": "kernel.events",
+      "title": "订阅插件事件",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "主题，必须匹配 plugin.*"
+          },
+          "fn": {
+            "type": "json",
+            "description": "回调"
+          }
+        },
+        "required": [
+          "topic",
+          "fn"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否订阅成功"
+          }
+        }
+      },
+      "errors": [
+        "E_PLUGIN_TOPIC"
+      ]
+    },
+    {
+      "id": "pet.bubble",
+      "permission": "notify.bubble",
+      "title": "宠物气泡",
+      "params": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "气泡文字，≤200 字符"
+          },
+          "tone": {
+            "type": "string",
+            "description": "语气",
+            "enum": [
+              "calm",
+              "curious",
+              "warn"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否显示"
+          }
+        }
+      },
+      "limits": "文字 ≤200 字符；128pt 窗口高度敏感，尽量简短"
+    },
+    {
+      "id": "pet.follow",
+      "permission": "pet.control",
+      "title": "跟随模式",
+      "params": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "cursor（后续支持 peer / window:front）"
+          },
+          "distance": {
+            "type": "number",
+            "description": "保持距离（像素）"
+          },
+          "on": {
+            "type": "boolean",
+            "description": "开启/关闭"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "limits": "内置专用；每帧位移与距离由宿主夹取",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.interact",
+      "permission": "pet.control",
+      "title": "触发互动规则",
+      "params": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "互动类型（click / custom）"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否命中规则"
+          }
+        }
+      },
+      "limits": "内置专用；规则来自当前包 interactions.json",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.move",
+      "permission": "pet.control",
+      "title": "移动到目标",
+      "params": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "目标 x（屏幕坐标）"
+          },
+          "y": {
+            "type": "number",
+            "description": "目标 y（屏幕坐标）"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          },
+          "etaMs": {
+            "type": "number",
+            "description": "预计到达时间"
+          }
+        }
+      },
+      "limits": "内置专用；速度沿用包内配置，越界由宿主夹取",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.pose",
+      "permission": "pet.control",
+      "title": "播放状态",
+      "params": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "包内状态 id"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "limits": "内置专用；非法状态拒绝",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.query",
+      "permission": "pet.control",
+      "title": "宠物感知快照",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "pos": {
+            "type": "json",
+            "description": "{x,y} 屏幕坐标"
+          },
+          "state": {
+            "type": "string",
+            "description": "当前动画状态"
+          },
+          "display": {
+            "type": "json",
+            "description": "所在屏幕 bounds 与 workArea"
+          },
+          "cursor": {
+            "type": "json",
+            "description": "光标坐标"
+          }
+        }
+      },
+      "limits": "内置专用；不返回屏幕截图",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.say",
+      "permission": "pet.say",
+      "title": "让宠物说话",
+      "params": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "要说的话"
+          },
+          "tone": {
+            "type": "string",
+            "description": "语气",
+            "enum": [
+              "calm",
+              "curious",
+              "warn"
+            ]
+          },
+          "panel": {
+            "type": "boolean",
+            "description": "长文本走面板卡片"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否显示"
+          }
+        }
+      },
+      "limits": "内置专用；受宿主预算与打断规则约束",
+      "builtinOnly": true
+    },
+    {
+      "id": "pet.wander",
+      "permission": "pet.control",
+      "title": "自主漫游强度",
+      "params": {
+        "type": "object",
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "description": "0（静止）到 1",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "on": {
+            "type": "boolean",
+            "description": "开启/关闭"
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否受理"
+          }
+        }
+      },
+      "limits": "内置专用",
+      "builtinOnly": true
+    },
+    {
+      "id": "settings.get",
+      "permission": "plugin.settings",
+      "title": "读取插件设置",
+      "params": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "设置键名"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "json",
+            "description": "布尔/数字/字符串或 null"
+          }
+        }
+      },
+      "limits": "只读；写入只由宿主完成，每插件 12 项"
+    },
+    {
+      "id": "settings.onChange",
+      "permission": "plugin.settings",
+      "title": "订阅设置变化",
+      "params": {
+        "type": "object",
+        "properties": {
+          "fn": {
+            "type": "json",
+            "description": "回调"
+          }
+        },
+        "required": [
+          "fn"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否订阅成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "storage.get",
+      "permission": "plugin.storage",
+      "title": "读取插件存储",
+      "params": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "键名"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "字符串值或 null"
+          }
+        }
+      },
+      "limits": "单值 8 KB，总量 64 KB"
+    },
+    {
+      "id": "storage.set",
+      "permission": "plugin.storage",
+      "title": "写入插件存储",
+      "params": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "键名"
+          },
+          "value": {
+            "type": "string",
+            "description": "字符串值"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否写入成功"
+          }
+        }
+      },
+      "limits": "单值 8 KB，总量 64 KB",
+      "errors": [
+        "E_PLUGIN_QUOTA"
+      ]
+    },
+    {
+      "id": "task.add",
+      "permission": "assistant.task",
+      "title": "创建插件任务",
+      "params": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "任务标题，1–80 字符"
+          },
+          "dueMin": {
+            "type": "integer",
+            "description": "多少分钟后到期",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "title"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "任务 id"
+          }
+        }
+      },
+      "limits": "每插件未完成任务 50 条"
+    },
+    {
+      "id": "task.complete",
+      "permission": "assistant.task",
+      "title": "完成任务",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "任务 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否完成成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "task.fail",
+      "permission": "assistant.task",
+      "title": "标记任务失败",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "任务 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否标记成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "task.list",
+      "permission": "assistant.task",
+      "title": "列出插件任务",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "json",
+            "description": "任务数组"
+          }
+        }
+      }
+    },
+    {
+      "id": "telemetry.read",
+      "permission": "telemetry.read",
+      "title": "只读遥测订阅",
+      "params": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "固定为 plugin.host.telemetry"
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "fps": {
+            "type": "number",
+            "description": "渲染帧率"
+          },
+          "pos": {
+            "type": "json",
+            "description": "搬窗速率等只读指标"
+          }
+        }
+      },
+      "limits": "只允许订阅 plugin.host.telemetry，不能写回"
+    },
+    {
+      "id": "telemetry.sink",
+      "permission": "telemetry.sink",
+      "title": "遥测落盘（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "type": "json",
+            "description": "已脱敏的结构化记录"
+          },
+          "target": {
+            "type": "string",
+            "description": "file 或 ring",
+            "enum": [
+              "file",
+              "ring"
+            ]
+          }
+        },
+        "required": [
+          "record"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否接受"
+          }
+        }
+      },
+      "limits": "单条 ≤1KB；仅内置插件",
+      "builtinOnly": true
+    },
+    {
+      "id": "timer.after",
+      "permission": "plugin.timer",
+      "title": "单次定时器",
+      "params": {
+        "type": "object",
+        "properties": {
+          "ms": {
+            "type": "integer",
+            "description": "延迟毫秒数",
+            "minimum": 1000
+          },
+          "fn": {
+            "type": "json",
+            "description": "回调"
+          }
+        },
+        "required": [
+          "ms",
+          "fn"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "定时器 id"
+          }
+        }
+      },
+      "limits": "每插件 32 个，最小 1000ms"
+    },
+    {
+      "id": "timer.clear",
+      "permission": "plugin.timer",
+      "title": "清除定时器",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "定时器 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否清除成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "tray.addItem",
+      "permission": "tray.contribution",
+      "title": "添加托盘菜单项",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "插件内唯一 id"
+          },
+          "label": {
+            "type": "string",
+            "description": "菜单文字"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "是否可用，默认 true"
+          },
+          "onClick": {
+            "type": "json",
+            "description": "点击回调"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "菜单项 id"
+          }
+        }
+      },
+      "limits": "每插件最多 8 项"
+    },
+    {
+      "id": "tray.removeItem",
+      "permission": "tray.contribution",
+      "title": "移除托盘菜单项",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "菜单项 id"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否移除成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "tray.updateItem",
+      "permission": "tray.contribution",
+      "title": "更新托盘菜单项",
+      "params": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "菜单项 id"
+          },
+          "label": {
+            "type": "string",
+            "description": "新文字"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "新可用状态"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否更新成功"
+          }
+        }
+      }
+    },
+    {
+      "id": "ui.push",
+      "permission": "ui.push",
+      "title": "向宿主 UI 推送消息（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "目标通道；M2.5 只支持 chat",
+            "enum": [
+              "chat"
+            ]
+          },
+          "payload": {
+            "type": "json",
+            "description": "通道负载；chat 为 {id, role, text}"
+          }
+        },
+        "required": [
+          "channel",
+          "payload"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否推送到面板"
+          }
+        }
+      },
+      "limits": "内置专用；聊天内容不进入遥测；单条 ≤8KB",
+      "builtinOnly": true
+    },
+    {
+      "id": "voice.speak",
+      "permission": "voice",
+      "title": "本机语音输出（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "要朗读的文本（≤500 字）"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否开始朗读"
+          }
+        }
+      },
+      "limits": "内置专用；使用系统 say，只读文本，不联网",
+      "builtinOnly": true
+    },
+    {
+      "id": "voice.status",
+      "permission": "voice",
+      "title": "语音可用性（内置专用）",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否探测完成"
+          },
+          "tts": {
+            "type": "boolean",
+            "description": "say 是否可用"
+          },
+          "whisper": {
+            "type": "boolean",
+            "description": "本机是否安装 whisper"
+          },
+          "whisperBin": {
+            "type": "string",
+            "description": "检测到的可执行文件"
+          },
+          "modelPath": {
+            "type": "string",
+            "description": "配置的 whisper 模型路径"
+          }
+        }
+      },
+      "limits": "内置专用；只做本机探测",
+      "builtinOnly": true
+    },
+    {
+      "id": "weather.current",
+      "permission": "weather.read",
+      "title": "读取天气快照",
+      "params": {
+        "type": "object",
+        "properties": {}
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "desc": {
+            "type": "string",
+            "description": "天气描述"
+          },
+          "temp": {
+            "type": "number",
+            "description": "温度（摄氏度）"
+          },
+          "rain": {
+            "type": "boolean",
+            "description": "是否下雨"
+          },
+          "snow": {
+            "type": "boolean",
+            "description": "是否下雪"
+          }
+        }
+      },
+      "limits": "不含位置与网络；无快照时返回 null"
+    },
+    {
+      "id": "weather.overlay",
+      "permission": "weather.visual",
+      "title": "天气覆盖层",
+      "params": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "rain / snow / null（关闭）"
+          },
+          "intensity": {
+            "type": "string",
+            "description": "强度三档",
+            "enum": [
+              "light",
+              "normal",
+              "heavy"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "returns": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否应用成功"
+          }
+        }
+      },
+      "limits": "只接受雨/雪与强度"
+    }
+  ],
+  "agentPermissions": [
+    {
+      "id": "agent.pack.write",
+      "description": "切换情境与皮肤"
+    },
+    {
+      "id": "agent.pet.write",
+      "description": "驱动宠物移动、跟随、漫游、姿态与互动（v1 唯一默认可开的作用域）"
+    },
+    {
+      "id": "agent.plugin.write",
+      "description": "安装、启用、停用、卸载插件"
+    },
+    {
+      "id": "agent.settings.write",
+      "description": "修改用户设置（音量、提醒间隔等）"
+    },
+    {
+      "id": "agent.telemetry.write",
+      "description": "调整遥测档位、域覆盖与临时聚焦"
+    },
+    {
+      "id": "agent.tray.write",
+      "description": "控制宠物显隐、召回与退出"
+    }
+  ]
+}

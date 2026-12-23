@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "gate-fixture",
+  "frameSize": {
+    "w": 256,
+    "h": 256
+  },
+  "padding": 0,
+  "columns": 10,
+  "sheetFormat": "png",
+  "sheets": {
+    "seagate": {
+      "file": "seagate.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "seagate.png",
+          "sha256": "3c82c7a1994a65550480b0fc7a507fc2eda0b919931975e9d78ea6c65e783502",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    }
+  },
+  "states": {
+    "seagate": {
+      "fps": 12,
+      "loop": true,
+      "priority": 5,
+      "facing": "front",
+      "frames": 1
+    }
+  },
+  "roles": {}
+}

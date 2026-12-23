@@ -1,0 +1,44 @@
+#!/bin/sh
+# pre-push 边界门禁：检查发往本仓库的提交历史与文本内容。
+set -eu
+
+remote_url="${2:-}"
+remote_url="${remote_url%/}"
+if [ -z "$remote_url" ]; then
+  exit 0
+fi
+
+case "$remote_url" in
+  *github.com[:/]sokis/open-capripet|*github.com[:/]sokis/open-capripet.git)
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "[public-boundary] 找不到 node，无法检查内容边界" >&2
+  exit 1
+fi
+
+status=0
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  local_oid=$(printf '%s\n' "$line" | awk '{print $2}')
+  case "$local_oid" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+  if ! node tools/security/check-public-boundary.mjs --history "$local_oid"; then
+    status=1
+  fi
+  if ! node tools/security/check-disclosure.mjs --history "$local_oid"; then
+    status=1
+  fi
+done
+
+if [ "$status" -ne 0 ]; then
+  echo "[public-boundary] push 已中止：先修复历史中的内容边界问题。" >&2
+  exit 1
+fi
+exit 0

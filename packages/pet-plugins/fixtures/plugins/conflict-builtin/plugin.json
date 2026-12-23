@@ -1,0 +1,9 @@
+{
+  "id": "weather-fx",
+  "name": "冲突夹具",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": ["tray.contribution"],
+  "permissions": ["tray.contribution"]
+}

@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": true,
+    "reminders": true,
+    "weather": true,
+    "notifications": true,
+    "systemNotify": true,
+    "emotion": true,
+    "autoScene": true,
+    "frontmostApp": true,
+    "webhook": false,
+    "webhookPort": 8731,
+    "webhookToken": "",
+    "webhookOrigins": [],
+    "mail": false,
+    "mailPollSec": 60,
+    "quietHours": [
+      23,
+      7
+    ],
+    "minDwellMs": 180000,
+    "sceneMargin": 0.18,
+    "appHintWeight": 0.85,
+    "tickMs": 1000,
+    "cardAutoHideSec": 0,
+    "maxCards": 6,
+    "moodAi": false,
+    "moodAiEndpoint": "",
+    "moodAiPollSec": 30,
+    "moodAiMinConfidence": 0.35,
+    "moodRender": false
+  },
+  "location": {
+    "name": "深圳",
+    "latitude": 22.5431,
+    "longitude": 114.0579,
+    "timezone": "auto"
+  },
+  "scenes": {
+    "home": {
+      "label": "居家",
+      "tone": "calm",
+      "quiet": 0,
+      "hint": "在家就把节奏放慢一点"
+    },
+    "work": {
+      "label": "办公",
+      "tone": "focus",
+      "quiet": 0,
+      "hint": "专注时段，我只提醒要紧的事"
+    },
+    "out": {
+      "label": "外出",
+      "tone": "energy",
+      "quiet": 0,
+      "hint": "出门在外，先看天气和行程"
+    },
+    "leisure": {
+      "label": "娱乐",
+      "tone": "joy",
+      "quiet": 1,
+      "hint": "放松时间，不塞工作提醒"
+    },
+    "social": {
+      "label": "交流沟通",
+      "tone": "curious",
+      "quiet": 1,
+      "hint": "沟通中，我尽量不打断"
+    },
+    "rest": {
+      "label": "休息",
+      "tone": "sleep",
+      "quiet": 2,
+      "hint": "只保留紧急事项"
+    }
+  },
+  "timeRules": [
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "07:00",
+      "to": "09:00",
+      "scene": "out",
+      "weight": 0.7
+    },
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "09:00",
+      "to": "12:00",
+      "scene": "work",
+      "weight": 0.85
+    },
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "12:00",
+      "to": "13:30",
+      "scene": "leisure",
+      "weight": 0.6
+    },
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "13:30",
+      "to": "18:30",
+      "scene": "work",
+      "weight": 0.85
+    },
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "18:30",
+      "to": "20:00",
+      "scene": "out",
+      "weight": 0.65
+    },
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "from": "20:00",
+      "to": "23:00",
+      "scene": "home",
+      "weight": 0.7
+    },
+    {
+      "days": [
+        0,
+        6
+      ],
+      "from": "08:00",
+      "to": "18:00",
+      "scene": "home",
+      "weight": 0.65
+    },
+    {
+      "days": [
+        0,
+        6
+      ],
+      "from": "18:00",
+      "to": "22:00",
+      "scene": "leisure",
+      "weight": 0.6
+    },
+    {
+      "from": "23:00",
+      "to": "07:00",
+      "scene": "rest",
+      "weight": 0.9
+    }
+  ],
+  "appHints": {
+    "work": [
+      "code",
+      "xcode",
+      "visual studio",
+      "idea",
+      "webstorm",
+      "terminal",
+      "iterm",
+      "excel",
+      "word",
+      "powerpoint",
+      "wps",
+      "numbers",
+      "keynote",
+      "figma",
+      "postman",
+      "chrome",
+      "safari",
+      "企业微信",
+      "飞书",
+      "钉钉",
+      "cursor",
+      "kimi",
+      "warp",
+      "ghostty",
+      "sublime text",
+      "android studio",
+      "navicat"
+    ],
+    "social": [
+      "wechat",
+      "微信",
+      "slack",
+      "teams",
+      "zoom",
+      "腾讯会议",
+      "mail",
+      "outlook",
+      "messages",
+      "信息",
+      "discord",
+      "telegram"
+    ],
+    "leisure": [
+      "netflix",
+      "bilibili",
+      "youtube",
+      "spotify",
+      "music",
+      "音乐",
+      "steam",
+      "games",
+      "游戏",
+      "quicktime",
+      "爱奇艺",
+      "腾讯视频",
+      "抖音",
+      "iina",
+      "podcast",
+      "播客"
+    ],
+    "out": [
+      "maps",
+      "地图",
+      "amap",
+      "高德",
+      "baidu maps",
+      "百度地图",
+      "uber",
+      "didid",
+      "滴滴"
+    ]
+  },
+  "emotion": {
+    "baseline": {
+      "valence": 0.06,
+      "arousal": 0.34
+    },
+    "halfLifeMs": 1200000,
+    "signals": {
+      "interaction": {
+        "valence": 0.05,
+        "arousal": 0.04,
+        "weight": 0.18
+      },
+      "completed": {
+        "valence": 0.14,
+        "arousal": 0.02,
+        "weight": 0.34
+      },
+      "dismissed": {
+        "valence": -0.05,
+        "arousal": -0.01,
+        "weight": 0.16
+      },
+      "snoozed": {
+        "valence": -0.02,
+        "arousal": 0,
+        "weight": 0.12
+      },
+      "busyCpu": {
+        "valence": -0.05,
+        "arousal": 0.1,
+        "weight": 0.2
+      },
+      "lateNight": {
+        "valence": -0.02,
+        "arousal": -0.12,
+        "weight": 0.24
+      },
+      "rain": {
+        "valence": -0.03,
+        "arousal": -0.02,
+        "weight": 0.12
+      },
+      "greeting": {
+        "valence": 0.08,
+        "arousal": 0.03,
+        "weight": 0.22
+      },
+      "explicit": {
+        "valence": 0,
+        "arousal": 0,
+        "weight": 0.85
+      }
+    },
+    "effects": {
+      "comfort": {
+        "valence": 0.08,
+        "arousal": 0.02,
+        "weight": 0.2
+      },
+      "novelty": {
+        "valence": 0.05,
+        "arousal": 0.06,
+        "weight": 0.2
+      },
+      "effort": {
+        "valence": -0.02,
+        "arousal": 0.04,
+        "weight": 0.15
+      },
+      "relief": {
+        "valence": 0.04,
+        "arousal": -0.02,
+        "weight": 0.18
+      },
+      "interrupt": {
+        "valence": -0.03,
+        "arousal": 0.02,
+        "weight": 0.1
+      }
+    },
+    "labels": {
+      "happy": {
+        "label": "愉快",
+        "tone": "joy",
+        "bubble": "状态不错嘛，继续保持",
+        "pet": "cheer",
+        "intensity": 1
+      },
+      "excited": {
+        "label": "兴奋",
+        "tone": "energy",
+        "bubble": "能量满格，一起冲",
+        "pet": "rise",
+        "intensity": 1.1
+      },
+      "focused": {
+        "label": "专注",
+        "tone": "focus",
+        "bubble": "我小声一点，不打断你",
+        "pet": "idle",
+        "intensity": 0.6
+      },
+      "calm": {
+        "label": "平静",
+        "tone": "calm",
+        "bubble": "慢慢来，我在这儿",
+        "pet": "idle",
+        "intensity": 0.7
+      },
+      "tired": {
+        "label": "疲惫",
+        "tone": "sleep",
+        "bubble": "要不要先歇一会儿",
+        "pet": "sink",
+        "intensity": 0.35
+      },
+      "stressed": {
+        "label": "紧绷",
+        "tone": "warn",
+        "bubble": "先深呼吸，我帮你挡着",
+        "pet": "crouch",
+        "intensity": 0.4
+      },
+      "low": {
+        "label": "低落",
+        "tone": "calm",
+        "bubble": "不打扰，需要时叫我",
+        "pet": "sink",
+        "intensity": 0.25
+      }
+    },
+    "explicitMoods": {
+      "很好": {
+        "valence": 0.75,
+        "arousal": 0.7
+      },
+      "还行": {
+        "valence": 0.25,
+        "arousal": 0.38
+      },
+      "一般": {
+        "valence": 0,
+        "arousal": 0.3
+      },
+      "有点累": {
+        "valence": -0.28,
+        "arousal": 0.16
+      },
+      "压力大": {
+        "valence": -0.4,
+        "arousal": 0.78
+      },
+      "不想说话": {
+        "valence": -0.35,
+        "arousal": 0.1
+      }
+    }
+  },
+  "weather": {
+    "ttlMs": 1800000,
+    "timeoutMs": 6000,
+    "codes": {
+      "0": [
+        "晴",
+        "sun"
+      ],
+      "1": [
+        "大部晴朗",
+        "sun"
+      ],
+      "2": [
+        "局部多云",
+        "cloud"
+      ],
+      "3": [
+        "阴",
+        "cloud"
+      ],
+      "45": [
+        "雾",
+        "fog"
+      ],
+      "48": [
+        "雾凇",
+        "fog"
+      ],
+      "51": [
+        "毛毛雨",
+        "rain"
+      ],
+      "53": [
+        "细雨",
+        "rain"
+      ],
+      "55": [
+        "较强毛毛雨",
+        "rain"
+      ],
+      "61": [
+        "小雨",
+        "rain"
+      ],
+      "63": [
+        "中雨",
+        "rain"
+      ],
+      "65": [
+        "大雨",
+        "rain"
+      ],
+      "66": [
+        "冻雨",
+        "rain"
+      ],
+      "67": [
+        "强冻雨",
+        "rain"
+      ],
+      "71": [
+        "小雪",
+        "snow"
+      ],
+      "73": [
+        "中雪",
+        "snow"
+      ],
+      "75": [
+        "大雪",
+        "snow"
+      ],
+      "80": [
+        "阵雨",
+        "rain"
+      ],
+      "81": [
+        "强阵雨",
+        "rain"
+      ],
+      "82": [
+        "暴雨",
+        "rain"
+      ],
+      "95": [
+        "雷雨",
+        "storm"
+      ],
+      "96": [
+        "雷雨伴冰雹",
+        "storm"
+      ],
+      "99": [
+        "强雷雨",
+        "storm"
+      ]
+    }
+  },
+  "reminderRules": [
+    {
+      "id": "wellness-move",
+      "scene": [
+        "work",
+        "home"
+      ],
+      "afterMin": 50,
+      "cooldownMin": 60,
+      "priority": "normal",
+      "title": "起来动一动",
+      "body": "坐了一阵子了，站起来伸个懒腰，顺便看看远处。",
+      "pet": "rise",
+      "actions": [
+        "done",
+        "snooze"
+      ]
+    },
+    {
+      "id": "cpu-rest",
+      "scene": "work",
+      "busyMin": 10,
+      "cooldownMin": 30,
+      "priority": "normal",
+      "title": "机器也在满负荷",
+      "body": "CPU 持续偏高，先让眼睛和机器都喘口气。",
+      "actions": [
+        "done",
+        "snooze"
+      ]
+    },
+    {
+      "id": "home-sleep",
+      "scene": "home",
+      "at": "22:30",
+      "cooldownMin": 600,
+      "priority": "normal",
+      "title": "该收尾了",
+      "body": "把没做完的事记一条，明天接着来。",
+      "actions": [
+        "add_event",
+        "done"
+      ]
+    },
+    {
+      "id": "out-rain",
+      "scene": "out",
+      "weather": "rain",
+      "cooldownMin": 240,
+      "priority": "high",
+      "title": "出门带把伞",
+      "body": "外面有降水，通勤时间也留宽一点。",
+      "actions": [
+        "done"
+      ]
+    },
+    {
+      "id": "social-check",
+      "scene": "social",
+      "afterMin": 25,
+      "cooldownMin": 45,
+      "priority": "low",
+      "title": "消息都回完了吗",
+      "body": "沟通时段结束前，顺手清一下未处理项。",
+      "actions": [
+        "open_panel",
+        "done"
+      ]
+    },
+    {
+      "id": "wellness-water",
+      "scene": [
+        "work",
+        "home"
+      ],
+      "afterMin": 60,
+      "cooldownMin": 90,
+      "priority": "normal",
+      "title": "该喝水啦",
+      "body": "忙起来容易忘记喝水，先补两口再继续。",
+      "pet": "nod",
+      "actions": [
+        "done",
+        "snooze"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "demo-standup",
+      "title": "每日站会",
+      "at": "09:45",
+      "repeat": "weekdays",
+      "scene": "work",
+      "leadMin": 10,
+      "body": "站会前十分钟，先把昨天的进展和卡点过一遍。",
+      "actions": [
+        "open_url",
+        "snooze",
+        "done"
+      ],
+      "url": "https://meeting.example.com/standup"
+    },
+    {
+      "id": "demo-focus",
+      "title": "专注块结束",
+      "at": "17:30",
+      "repeat": "weekdays",
+      "scene": "work",
+      "leadMin": 5,
+      "body": "整理一下今天的产出，再收工。",
+      "actions": [
+        "done",
+        "snooze"
+      ]
+    }
+  ],
+  "actionLabels": {
+    "open_url": "打开链接",
+    "open_mail": "打开邮件",
+    "open_file": "打开文件",
+    "open_panel": "查看助理",
+    "snooze": "稍后提醒",
+    "done": "标记完成",
+    "dismiss": "忽略",
+    "add_event": "记一条日程"
+  }
+}

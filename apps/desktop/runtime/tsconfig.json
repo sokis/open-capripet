@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/agent/actions.js",
+    "src/agent/permissions.js",
+    "src/ai/config.js",
+    "src/ai/errors.js",
+    "src/ai/session.js",
+    "src/ai/status.js",
+    "src/app/guard.js",
+    "src/assistant/actions.js",
+    "src/assistant/context.js",
+    "src/assistant/emotion.js",
+    "src/assistant/quickadd.js",
+    "src/assistant/settings-model.js",
+    "src/assistant/util.js",
+    "src/hostkit/pet-settings.js",
+    "src/hostkit/util.js",
+    "src/pets/drive.js",
+    "src/preload.js",
+    "src/renderer/panel-nav.js",
+    "src/renderer/panel-status.js",
+    "src/renderer/quickask.js",
+    "src/renderer/weather-fx.js",
+    "src/telemetry/admission.js",
+    "src/telemetry/sink.js",
+    "src/voice/config.js",
+    "types.d.ts"
+  ]
+}

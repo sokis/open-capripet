@@ -1,0 +1,25 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-kernel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "微内核：能力注册表、事件总线、插件生命周期与沙箱宿主",
+  "main": "./dist/pet-kernel.cjs",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@jitl/quickjs-singlefile-cjs-release-sync": "^0.32.0",
+    "esbuild": "^0.28.2",
+    "quickjs-emscripten": "^0.32.0",
+    "typescript": "^5.9.3"
+  }
+}

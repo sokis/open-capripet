@@ -1,0 +1,61 @@
+{
+  "kind": "plugin",
+  "id": "panel-demo",
+  "name": "我的清单",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "author": "小羯",
+  "description": "最小 list + form 面板示例：用 plugin.storage 记住自己的清单，支持添加、完成与删除。",
+  "capabilities": [
+    "plugin.storage"
+  ],
+  "permissions": [
+    "plugin.storage"
+  ],
+  "panel": [
+    {
+      "id": "list",
+      "label": "清单",
+      "kind": "list",
+      "zone": "pet",
+      "order": 60,
+      "command": "listItems"
+    },
+    {
+      "id": "add",
+      "label": "添加",
+      "kind": "form",
+      "zone": "pet",
+      "order": 61,
+      "command": "addItem",
+      "submitLabel": "添加",
+      "fields": [
+        {
+          "key": "title",
+          "label": "内容",
+          "type": "text",
+          "required": true,
+          "maxLength": 60,
+          "placeholder": "比如：买牛奶",
+          "help": "写一件小事，最多 60 个字"
+        },
+        {
+          "key": "important",
+          "label": "标为重要",
+          "type": "boolean",
+          "default": false,
+          "help": "重要项会带「重要」徽标"
+        }
+      ]
+    }
+  ],
+  "contributions": {
+    "commands": [
+      { "id": "listItems", "label": "读取清单" },
+      { "id": "addItem", "label": "添加清单项" },
+      { "id": "completeItem", "label": "完成清单项" },
+      { "id": "removeItem", "label": "删除清单项" }
+    ]
+  }
+}

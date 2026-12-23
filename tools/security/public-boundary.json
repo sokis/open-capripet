@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "publicRepository": "sokis/open-capripet",
+  "_note": "本仓库的唯一内容边界。只允许 allow 里的路径，且 deny 优先。修改本文件必须同时给出为什么要公开/收起的依据。",
+  "allow": [
+    ".githooks/**",
+    ".github/**",
+    "apps/**",
+    "docs/.vitepress/**",
+    "docs/public/**",
+    "docs/USER_GUIDE.md",
+    "docs/index.md",
+    "docs/agent/README.md",
+    "docs/agent/bot-capability-map.md",
+    "docs/agent/tools.json",
+    "docs/architecture/taxonomy.md",
+    "docs/architecture/repo-layout.md",
+    "docs/ip/**",
+    "docs/packs/authoring.md",
+    "docs/plugins/authoring.md",
+    "docs/plugins/walkthrough.md",
+    "docs/releases/**",
+    "envs/**",
+    "packages/**",
+    "plugins/examples/**",
+    "packs/capricorn/**",
+    "packs/test-pixel/**",
+    "tools/**",
+    ".editorconfig",
+    ".gitattributes",
+    ".gitignore",
+    ".npmrc",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE.md",
+    "PRODUCT.md",
+    "README.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.base.json",
+    "vitest.config.ts"
+  ],
+  "deny": [
+    {
+      "pattern": "tools/assets/RESUME_ACTIONS.md",
+      "reason": "内部资料不随仓库发布"
+    },
+    {
+      "pattern": "extensions/**",
+      "reason": "官方资料片 / DLC 内容不随本仓库发布"
+    },
+    {
+      "pattern": "plugins/builtin/**",
+      "reason": "正式内置插件源码不随本仓库发布"
+    },
+    {
+      "pattern": "packs/*/source/**",
+      "reason": "源帧、台词源等制作输入不随本仓库发布"
+    },
+    {
+      "pattern": ".archive/**",
+      "reason": "历史归档不随本仓库发布"
+    },
+    {
+      "pattern": "work/**",
+      "reason": "本机过程产物不应进入任何仓库或公开快照"
+    },
+    {
+      "pattern": "release/**",
+      "reason": "发布产物属于构建结果，不入库"
+    },
+    {
+      "pattern": "小羯桌宠.app/**",
+      "reason": "本机构建产物，不入库"
+    }
+  ]
+}

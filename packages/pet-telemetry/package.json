@@ -1,0 +1,20 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "遥测事件目录、强度档位、硬边界与脱敏规则（纯函数，宿主与门禁共用）",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node20 --outfile=dist/pet-telemetry.cjs",
+    "vendor": "node ../../tools/build/vendor.mjs pet-telemetry",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

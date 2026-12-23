@@ -1,0 +1,18 @@
+{
+  "kind": "plugin",
+  "id": "weather-greeter",
+  "name": "天气问候",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [
+    "tray.contribution"
+  ],
+  "permissions": [
+    "tray.contribution",
+    "notify.bubble",
+    "weather.read"
+  ],
+  "author": "小羯",
+  "description": "点击托盘读取当前天气，让宠物冒泡提醒。"
+}

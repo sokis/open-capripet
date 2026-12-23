@@ -1,0 +1,21 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-intent-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "桌宠意图仲裁纯函数核：动作选择、权重、when 判定、反馈与结果记录（renderer 消费）",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2020 --outfile=dist/pet-intent-model.js",
+    "vendor": "node ../../tools/build/vendor.mjs pet-intent-model",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

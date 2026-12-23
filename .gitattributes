@@ -1,0 +1,27 @@
+# 文本统一 LF；Windows 脚本保留 CRLF
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制素材不走 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.tar.gz binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.webm binary
+
+# 生成物：GitHub 语言统计中折叠，但保留在仓库里
+pnpm-lock.yaml linguist-generated=true
+docs/USER_GUIDE.md linguist-generated=true

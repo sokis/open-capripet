@@ -1,0 +1,21 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-arbiter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "桌宠动作预算：一 tick 一个 + 每小时上限 + 来源优先级（纯函数，renderer 消费）",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2020 --outfile=dist/pet-arbiter.js",
+    "vendor": "node ../../tools/build/vendor.mjs pet-arbiter",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

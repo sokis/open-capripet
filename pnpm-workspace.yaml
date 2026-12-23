@@ -1,0 +1,12 @@
+# workspace 包含 packages 与 apps；runtime（apps/desktop/runtime）也纳入。
+# runtime 的 Electron 二进制不走 pnpm 依赖安装（electron 44 无 postinstall，pnpm 不解压），
+# 需显式装：pnpm runtime:electron（或 node apps/desktop/runtime/node_modules/electron/install.js）。
+# CI 用 ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/（见 governance.yml）。
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "apps/desktop/runtime"
+
+# pnpm 10 默认不跑依赖的 install script；esbuild 需要它落平台二进制。
+onlyBuiltDependencies:
+  - esbuild

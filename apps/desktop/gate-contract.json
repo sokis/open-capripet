@@ -1,0 +1,318 @@
+{
+  "_note": "门禁单一真源。路径相对本文件解析，gate.mjs 负责把它们转成绝对路径。",
+  "app": "../../小羯桌宠.app/Contents/MacOS/Electron",
+  "flags": [
+    "motion-visual",
+    "feel",
+    "sprites",
+    "locomotion",
+    "facing",
+    "swim",
+    "view",
+    "mood",
+    "gait",
+    "scene",
+    "tray",
+    "settings",
+    "pack",
+    "env",
+    "traits",
+    "persona",
+    "env-content",
+    "extensions",
+    "weather-fx",
+    "skin-hotswap",
+    "kernel",
+    "plugins",
+    "plugin-dev",
+    "plugin-settings",
+    "interactions",
+    "assistant",
+    "viewport",
+    "telemetry",
+    "pet-drive",
+    "chat",
+    "drives",
+    "intent",
+    "world",
+    "loop",
+    "onboard",
+    "memory",
+    "bot",
+    "bot-contrib",
+    "plugin-author",
+    "ring",
+    "stage",
+    "companion",
+    "body",
+    "b1",
+    "b1-admin",
+    "b1-tail",
+    "w3",
+    "bubble"
+  ],
+  "_budgets_note": "auto-exit 预算（毫秒），与 apps/desktop/gates/registry.js 的 BUDGETS 对账；工具门禁与 legacy 取证门禁有预算但不进契约、不参与 gate:all。",
+  "budgets": {
+    "motion-visual": 20000,
+    "feel": 22000,
+    "sprites": 14000,
+    "locomotion": 30000,
+    "facing": 10000,
+    "swim": 11000,
+    "view": 18000,
+    "mood": 16000,
+    "gait": 30000,
+    "scene": 13000,
+    "tray": 13000,
+    "settings": 12000,
+    "pack": 60000,
+    "env": 90000,
+    "traits": 90000,
+    "persona": 150000,
+    "env-content": 150000,
+    "weather-fx": 60000,
+    "skin-hotswap": 120000,
+    "kernel": 15000,
+    "plugins": 90000,
+    "plugin-dev": 120000,
+    "plugin-settings": 90000,
+    "interactions": 60000,
+    "assistant": 150000,
+    "viewport": 25000,
+    "telemetry": 60000,
+    "pet-drive": 60000,
+    "chat": 90000,
+    "drives": 90000,
+    "intent": 45000,
+    "world": 60000,
+    "extensions": 90000,
+    "ring": 60000,
+    "stage": 15000,
+    "loop": 120000,
+    "onboard": 60000,
+    "memory": 45000,
+    "bot": 120000,
+    "bot-contrib": 90000,
+    "plugin-author": 90000,
+    "companion": 90000,
+    "body": 90000,
+    "b1": 120000,
+    "b1-admin": 120000,
+    "b1-tail": 120000,
+    "w3": 120000,
+    "bubble": 120000
+  },
+  "_conclusions_note": "每个 flag 的结论行：line 用于判断跑完没跑完，pass 用于识别 SIGKILL 前的成功收尾。tray 只认 quit-test。",
+  "conclusions": {
+    "motion-visual": {
+      "line": "MVIS-GATE (PASS|FAIL)",
+      "pass": "MVIS-GATE PASS"
+    },
+    "feel": {
+      "line": "FEEL-GATE (PASS|FAIL)",
+      "pass": "FEEL-GATE PASS"
+    },
+    "sprites": {
+      "line": "SPRITE-GATE (PASS|FAIL)",
+      "pass": "SPRITE-GATE PASS"
+    },
+    "locomotion": {
+      "line": "LOCOMOTION-GATE (PASS|FAIL)",
+      "pass": "LOCOMOTION-GATE PASS"
+    },
+    "facing": {
+      "line": "FACING-GATE (PASS|FAIL)",
+      "pass": "FACING-GATE PASS"
+    },
+    "swim": {
+      "line": "SWIM-GATE (PASS|FAIL)",
+      "pass": "SWIM-GATE PASS"
+    },
+    "view": {
+      "line": "VIEW-GATE (PASS|FAIL)",
+      "pass": "VIEW-GATE PASS"
+    },
+    "mood": {
+      "line": "MOOD-GATE (PASS|FAIL)",
+      "pass": "MOOD-GATE PASS"
+    },
+    "gait": {
+      "line": "GAIT-GATE (PASS|FAIL)",
+      "pass": "GAIT-GATE PASS"
+    },
+    "scene": {
+      "line": "SCENE-GATE (PASS|FAIL)",
+      "pass": "SCENE-GATE PASS"
+    },
+    "tray": {
+      "line": "TRAY quit-test"
+    },
+    "settings": {
+      "line": "SETTINGS-GATE (PASS|FAIL)",
+      "pass": "SETTINGS-GATE PASS"
+    },
+    "pack": {
+      "line": "PACK-GATE (PASS|FAIL)",
+      "pass": "PACK-GATE PASS"
+    },
+    "env": {
+      "line": "ENV-GATE (PASS|FAIL)",
+      "pass": "ENV-GATE PASS"
+    },
+    "traits": {
+      "line": "TRAITS-GATE (PASS|FAIL)",
+      "pass": "TRAITS-GATE PASS"
+    },
+    "persona": {
+      "line": "PERSONA-GATE (PASS|FAIL)",
+      "pass": "PERSONA-GATE PASS"
+    },
+    "env-content": {
+      "line": "ENV-CONTENT-GATE (PASS|FAIL)",
+      "pass": "ENV-CONTENT-GATE PASS"
+    },
+    "weather-fx": {
+      "line": "WEATHER-FX-GATE (PASS|FAIL)",
+      "pass": "WEATHER-FX-GATE PASS"
+    },
+    "skin-hotswap": {
+      "line": "SKIN-HOTSWAP-GATE (PASS|FAIL)",
+      "pass": "SKIN-HOTSWAP-GATE PASS"
+    },
+    "kernel": {
+      "line": "KERNEL-GATE (PASS|FAIL)",
+      "pass": "KERNEL-GATE PASS"
+    },
+    "plugins": {
+      "line": "PLUGINS-GATE (PASS|FAIL)",
+      "pass": "PLUGINS-GATE PASS"
+    },
+    "plugin-dev": {
+      "line": "PLUGIN-DEV-GATE (PASS|FAIL)",
+      "pass": "PLUGIN-DEV-GATE PASS"
+    },
+    "plugin-settings": {
+      "line": "PLUGIN-SETTINGS-GATE (PASS|FAIL)",
+      "pass": "PLUGIN-SETTINGS-GATE PASS"
+    },
+    "interactions": {
+      "line": "INTERACTIONS-GATE (PASS|FAIL)",
+      "pass": "INTERACTIONS-GATE PASS"
+    },
+    "assistant": {
+      "line": "ASSISTANT-GATE (PASS|FAIL)",
+      "pass": "ASSISTANT-GATE PASS"
+    },
+    "viewport": {
+      "line": "VIEWPORT-GATE (PASS|FAIL)",
+      "pass": "VIEWPORT-GATE PASS"
+    },
+    "telemetry": {
+      "line": "TELEMETRY-GATE (PASS|FAIL)",
+      "pass": "TELEMETRY-GATE PASS"
+    },
+    "pet-drive": {
+      "line": "PET-DRIVE-GATE (PASS|FAIL)",
+      "pass": "PET-DRIVE-GATE PASS"
+    },
+    "chat": {
+      "line": "CHAT-GATE (PASS|FAIL)",
+      "pass": "CHAT-GATE PASS"
+    },
+    "drives": {
+      "line": "DRIVES-GATE (PASS|FAIL)",
+      "pass": "DRIVES-GATE PASS"
+    },
+    "intent": {
+      "line": "INTENT-GATE (PASS|FAIL)",
+      "pass": "INTENT-GATE PASS"
+    },
+    "world": {
+      "line": "WORLD-GATE (PASS|FAIL)",
+      "pass": "WORLD-GATE PASS"
+    },
+    "extensions": {
+      "line": "EXTENSIONS-GATE (PASS|FAIL)",
+      "pass": "EXTENSIONS-GATE PASS"
+    },
+    "ring": {
+      "line": "RING-GATE (PASS|FAIL)",
+      "pass": "RING-GATE PASS"
+    },
+    "stage": {
+      "line": "STAGE-GATE (PASS|FAIL)",
+      "pass": "STAGE-GATE PASS"
+    },
+    "companion": {
+      "line": "COMPANION-GATE (PASS|FAIL)",
+      "pass": "COMPANION-GATE PASS"
+    },
+    "body": {
+      "line": "BODY-GATE (PASS|FAIL)",
+      "pass": "BODY-GATE PASS"
+    },
+    "b1": {
+      "line": "B1-GATE (PASS|FAIL)",
+      "pass": "B1-GATE PASS"
+    },
+    "b1-admin": {
+      "line": "B1-ADMIN-GATE (PASS|FAIL)",
+      "pass": "B1-ADMIN-GATE PASS"
+    },
+    "b1-tail": {
+      "line": "B1-TAIL-GATE (PASS|FAIL)",
+      "pass": "B1-TAIL-GATE PASS"
+    },
+    "w3": {
+      "line": "W3-GATE (PASS|FAIL)",
+      "pass": "W3-GATE PASS"
+    },
+    "bubble": {
+      "line": "BUBBLE-GATE (PASS|FAIL)",
+      "pass": "BUBBLE-GATE PASS"
+    },
+    "loop": {
+      "line": "LOOP-GATE (PASS|FAIL)",
+      "pass": "LOOP-GATE PASS"
+    },
+    "onboard": {
+      "line": "ONBOARD-GATE (PASS|FAIL)",
+      "pass": "ONBOARD-GATE PASS"
+    },
+    "memory": {
+      "line": "MEMORY-GATE (PASS|FAIL)",
+      "pass": "MEMORY-GATE PASS"
+    },
+    "bot": {
+      "line": "BOT-GATE (PASS|FAIL)",
+      "pass": "BOT-GATE PASS"
+    },
+    "bot-contrib": {
+      "line": "BOT-CONTRIB-GATE (PASS|FAIL)",
+      "pass": "BOT-CONTRIB-GATE PASS"
+    },
+    "plugin-author": {
+      "line": "PLUGIN-AUTHOR-GATE (PASS|FAIL)",
+      "pass": "PLUGIN-AUTHOR-GATE PASS"
+    }
+  },
+  "_groups_note": "常用子集：node apps/desktop/scripts/gate.mjs quick；或 pnpm gate:quick。发布前仍跑 gate:all。",
+  "groups": {
+    "smoke": [
+      "feel",
+      "interactions",
+      "drives"
+    ],
+    "quick": [
+      "motion-visual",
+      "feel",
+      "interactions",
+      "drives",
+      "loop"
+    ]
+  },
+  "args": [
+    "--gate-exit",
+    "--no-sandbox"
+  ]
+}

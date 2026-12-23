@@ -1,0 +1,23 @@
+{
+  "_note": "内容扩展包（DLC）的动画参数单一事实来源。build_ext_sprites.py 读它生成 extensions/<id>/sprites/manifest.json 的 states 块；fps/loop/priority/facing 会被宿主并入有效 pack.animations。基础包参数仍在 packs/capricorn/pack.json，不要写到这里。",
+  "poseidon-dlc": {
+    "poseidon":    { "fps": 12, "loop": false, "priority": 5, "facing": "front" },
+    "surf":        { "fps": 14, "loop": true,  "priority": 5, "facing": "front" },
+    "bubble":      { "fps": 12, "loop": true,  "priority": 4, "facing": "front" },
+    "fish":        { "fps": 12, "loop": true,  "priority": 4, "facing": "front" },
+    "summonfish":  { "fps": 14, "loop": true,  "priority": 5, "facing": "front" },
+    "rapids":      { "fps": 14, "loop": false, "priority": 5, "facing": "front" },
+    "beach":       { "fps": 12, "loop": true,  "priority": 4, "facing": "front" },
+    "bikini":      { "fps": 14, "loop": true,  "priority": 5, "facing": "front" }
+  },
+  "companion-dlc": {
+    "heart":   { "fps": 14, "loop": false, "priority": 6, "facing": "front" },
+    "spin":    { "fps": 16, "loop": false, "priority": 6, "facing": "front" },
+    "friends": { "fps": 14, "loop": true,  "priority": 5, "facing": "front" }
+  },
+  "fantasy-dlc": {
+    "portal":  { "fps": 14, "loop": true, "priority": 5, "facing": "front" },
+    "weather": { "fps": 14, "loop": true, "priority": 5, "facing": "front" },
+    "arsenal": { "fps": 14, "loop": true, "priority": 5, "facing": "front" }
+  }
+}

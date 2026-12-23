@@ -1,0 +1,11 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-plugin-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "插件清单规范：类型、校验与权限说明（纯 TS，零 I/O）",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "devDependencies": { "typescript": "^5.9.3" }
+}

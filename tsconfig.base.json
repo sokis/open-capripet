@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowImportingTsExtensions": true,
+    "baseUrl": ".",
+    "paths": {
+      "@xpet/contracts": ["packages/contracts/src/index.ts"],
+      "@xpet/pet-spec": ["packages/pet-spec/src/index.ts"],
+      "@xpet/pet-core": ["packages/pet-core/src/index.ts"],
+      "@xpet/pet-plugin-sdk": ["packages/pet-plugin-sdk/src/index.ts"],
+      "@xpet/pet-plugins": ["packages/pet-plugins/src/index.ts"]
+    }
+  },
+  "exclude": ["**/node_modules", "**/dist", "apps/desktop/runtime"]
+}

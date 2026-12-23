@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "小羯桌宠 (Xiaojie Desktop Pet)"
+type: software
+authors:
+  - name: "sokis"
+    website: "https://github.com/sokis"
+version: "1.2.2"
+date-released: 2026-12-22
+license: "LicenseRef-MITNC-1.0"
+repository-code: "https://github.com/sokis/open-capripet"
+url: "https://github.com/sokis/open-capripet"
+abstract: "A local-first macOS desktop pet built with Electron: replaceable pet packs, declarative skins and scenarios, sandboxed plugins, reminders, and an optional AI companion."
+keywords:
+  - "desktop pet"
+  - "Electron"
+  - "macOS"
+  - "AI companion"
+  - "open source"

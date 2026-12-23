@@ -1,0 +1,19 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-policy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "桌宠行为策略纯函数：语义态/微表情/说话准入（renderer 消费）",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2020 --outfile=dist/pet-policy.js",
+    "vendor": "node ../../tools/build/vendor.mjs pet-policy",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  }
+}

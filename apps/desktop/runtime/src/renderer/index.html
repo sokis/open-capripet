@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent; overflow: hidden; user-select: none;
+      cursor: grab;
+    }
+    body.dragging { cursor: grabbing; }
+    #stage { position: relative; width: 100%; height: 100%; transform-origin: center bottom; transition: transform 120ms ease; }
+    #stage.pressed { transform: scale(0.94); }
+    /* 入场 / 离场：启动落地、托盘显示恢复、隐藏、退出共用一套 stage 动画。 */
+    #stage.entering { animation: stageIn 300ms cubic-bezier(.16,1,.3,1); }
+    #stage.entering.launch { animation: stageDrop 420ms cubic-bezier(.16,1,.3,1); }
+    #stage.entering.login { animation: stageFade 160ms ease-out; }
+    #stage.leaving { animation: stageOut 260ms cubic-bezier(.4,0,1,1) forwards; }
+    #stage.leaving.quit { animation: stageQuit 600ms cubic-bezier(.4,0,1,1) forwards; }
+    @keyframes stageIn   { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes stageDrop { from { opacity: 0; transform: translateY(-48px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes stageFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes stageOut  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(.94); } }
+    @keyframes stageQuit { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(12px) scale(.9); } }
+    /* 减少动态：不位移、不缩放，只保留 120ms 淡入淡出。 */
+    #stage.entering.reduced, #stage.leaving.reduced {
+      animation: stageFade 120ms linear both !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #stage.entering, #stage.leaving,
+      #stage.entering.launch, #stage.entering.login, #stage.leaving.quit {
+        animation: stageFade 120ms linear both;
+      }
+    }
+    /* 形变/呼吸/摆动全部在 WebGL 顶点着色器里做，DOM 层不再每帧写 transform */
+    #petLayer {
+      position: absolute; inset: 0;
+      transform-origin: center bottom;
+      animation: holoIn 1000ms cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes holoIn {
+      0%   { opacity: 0; transform: translateY(10px) scaleY(.84); filter: brightness(2.4) saturate(0) blur(7px); }
+      38%  { opacity: 1; filter: brightness(1.6) saturate(.55) blur(1.5px); }
+      68%  { filter: brightness(1.05) saturate(1) blur(0); }
+      100% { opacity: 1; transform: none; filter: none; }
+    }
+    /* framed 实验：把 128 画布锚在工作区窗内的 offset 处；默认 windowed 不用这个类。 */
+    #petLayer.content-anchored {
+      inset: auto;
+      width: 128px;
+      height: 128px;
+    }
+    #petCanvas { display: block; width: 100%; height: 100%; background: transparent; }
+    /* 穿透模式下悬停宠物本体：轮廓发光提示"这里能抓" */
+    #stage.grab-hint #petCanvas { filter: drop-shadow(0 0 6px rgba(0,190,255,0.9)); }
+    /* 深夜玻璃：深蓝渐变 + 青色描边/柔光，替代原先白底黑字。 */
+    #bubble, #bubbleMeasure {
+      position: absolute; left: 50%; top: 1%;
+      width: 92%; box-sizing: border-box;
+      max-height: 96%;
+      display: flex; flex-direction: column;
+      /* 尾巴随气泡字号同比缩放（11px 字号 → 8px 高，27px → ~19.5px，34px 封顶 → 25px）。 */
+      --bubble-tail: clamp(8px, 3.25vw, 25px);
+      /* 尾巴用「旋转方块下半三角」画：对角线长 = 高度 × √2，方块的右/下边框就是两条斜边。 */
+      --bubble-tail-diag: calc(var(--bubble-tail) * 1.4142);
+      --bubble-tail-gap: calc(var(--bubble-tail) + 2px);
+      --bubble-edge: rgba(137, 203, 255, .30);
+      --bubble-glow: rgba(58, 148, 238, .16);
+      --bubble-ink: #eef6ff;
+      /* 必须等于气泡底色渐变的末端色：尾巴和气泡接缝不能出现两种深蓝。 */
+      --bubble-tail-bg: #0f1f36;
+      /* 不透明渐变、不做 backdrop 模糊：气泡盖到宠物身上也不会把宠物糊成重影。 */
+      background:
+        radial-gradient(115% 85% at 16% 0%, rgba(112, 186, 255, .20), rgba(112, 186, 255, 0) 58%),
+        linear-gradient(180deg, #203a5c 0%, #152a47 54%, #0f1f36 100%);
+      color: var(--bubble-ink);
+      border: 1px solid var(--bubble-edge);
+      border-radius: clamp(12px, 4vw, 24px);
+      padding: clamp(7px, 2.4vw, 16px) clamp(8px, 3.2vw, 24px) clamp(6px, 2.2vw, 14px);
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 500;
+      font-size: clamp(11px, 4.5vw, 34px); line-height: 1.35;
+      letter-spacing: .2px;
+      opacity: 0; transform: translateX(-50%) translateY(5px) scale(.95);
+      transition: opacity 220ms ease, transform 300ms cubic-bezier(.16,1,.3,1);
+      pointer-events: none; text-align: center;
+      overflow: visible; /* 尾巴 ::after 要伸出底边；正文自带的 overflow:hidden 仍负责裁切 */
+      box-shadow: 0 10px 28px rgba(2, 8, 20, .46), 0 1px 0 rgba(255,255,255,.10) inset, 0 0 22px var(--bubble-glow);
+    }
+    #bubbleMeasure {
+      visibility: hidden; z-index: -1; max-height: none; height: auto;
+      transition: none; pointer-events: none;
+      /* 测量副本必须按 1:1 量高：共享规则里的 .95 开场缩放会把高度量小 5%，正文会被裁掉。 */
+      transform: translateX(-50%);
+    }
+    .bubble-text {
+      flex: 1 1 auto; min-height: 0;
+      white-space: normal; overflow-wrap: anywhere; text-overflow: clip;
+      overflow: hidden;
+      text-wrap: pretty;
+    }
+    #bubble.scrollable .bubble-text {
+      overflow-y: auto; overscroll-behavior: contain;
+      pointer-events: auto; cursor: default; text-align: left;
+    }
+    /* 还有下文时底部淡出，提示可继续滚动；滚到底（.at-end）恢复清晰。 */
+    #bubble.scrollable:not(.at-end) .bubble-text {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 16px), transparent 100%);
+    }
+    #bubble.scrollable .bubble-text::-webkit-scrollbar { width: 4px; }
+    #bubble.scrollable .bubble-text::-webkit-scrollbar-track { background: transparent; }
+    #bubble.scrollable .bubble-text::-webkit-scrollbar-thumb {
+      background: rgba(156, 205, 246, .30); border-radius: 99px;
+    }
+    #bubble.scrollable .bubble-text::-webkit-scrollbar-thumb:hover { background: rgba(186, 224, 255, .5); }
+    .bubble-text:focus-visible {
+      outline: 2px solid rgba(126, 205, 255, .92); outline-offset: -2px;
+    }
+    .bubble-action:focus-visible {
+      outline: 2px solid rgba(126, 205, 255, .95); outline-offset: 1px;
+    }
+    /* 动作收成一行两枚药丸：次要「阅读全文」在左，主「继续对话」在右（DOM 仍是主在前）。 */
+    .bubble-actions {
+      display: none; flex: 0 0 auto; flex-wrap: wrap; flex-direction: row-reverse;
+      gap: 4px; padding-top: 7px; pointer-events: auto;
+    }
+    .has-actions .bubble-actions { display: flex; }
+    .bubble-action {
+      flex: 1 1 0; max-width: 100%;
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 25px; padding: 0 4px;
+      border: 1px solid transparent; border-radius: 999px;
+      font: inherit; font-size: .84em; font-weight: 600; line-height: 1;
+      letter-spacing: 0; white-space: nowrap;
+      cursor: pointer; user-select: none;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, filter 140ms ease, transform 120ms ease;
+    }
+    .bubble-action.ghost {
+      background: rgba(158, 203, 247, .10); border-color: rgba(158, 203, 247, .22); color: #c6ddf3;
+    }
+    .bubble-action.ghost:hover { background: rgba(158, 203, 247, .18); border-color: rgba(158, 203, 247, .40); color: #e4f2ff; }
+    .bubble-action.primary {
+      background: linear-gradient(180deg, #8ad9ff 0%, #4fa9e6 100%);
+      border-color: rgba(171, 227, 255, .8); color: #06213a;
+      box-shadow: 0 2px 12px rgba(72, 170, 255, .32), inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    .bubble-action.primary:hover { filter: brightness(1.07); }
+    .bubble-action:active { transform: translateY(1px) scale(.985); }
+    #bubble.band {
+      top: auto; bottom: calc(100% + var(--bubble-tail-gap)); max-height: var(--bubble-granted, 96%);
+    }
+    /* 尾巴 = 正方形旋转 45° 后只留右下三角（clip-path 裁掉上半，不会露出钻石）。
+       边框沿用气泡的 --bubble-edge，与气泡 1px 描边接上；底色与气泡渐变末端同色。 */
+    #bubble::after {
+      content: ""; position: absolute; left: 50%;
+      bottom: calc(var(--bubble-tail) * -0.7071);
+      width: var(--bubble-tail-diag); height: var(--bubble-tail-diag);
+      margin-left: calc(var(--bubble-tail-diag) * -0.5);
+      box-sizing: border-box;
+      background: var(--bubble-tail-bg);
+      border-right: 1px solid var(--bubble-edge);
+      border-bottom: 1px solid var(--bubble-edge);
+      transform: rotate(45deg);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+    #bubble.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    #bubble.typing .bubble-text::after {
+      content: ""; display: inline-block; width: 1px; height: .9em;
+      margin-left: 2px; vertical-align: -1px; background: #7bd3ff;
+      animation: caret 620ms steps(1) infinite;
+    }
+    @keyframes caret { 50% { opacity: 0; } }
+    #bubble[data-tone="joy"]     { --bubble-edge: rgba(255, 209, 126, .46); --bubble-glow: rgba(255, 188, 86, .18); }
+    #bubble[data-tone="curious"] { --bubble-edge: rgba(125, 207, 255, .46); --bubble-glow: rgba(80, 170, 255, .20); }
+    #bubble[data-tone="energy"]  { --bubble-edge: rgba(255, 164, 114, .46); --bubble-glow: rgba(255, 128, 70, .17); }
+    #bubble[data-tone="focus"]   { --bubble-edge: rgba(150, 160, 226, .42); --bubble-glow: rgba(112, 122, 222, .16); }
+    #bubble[data-tone="warn"]    { --bubble-edge: rgba(255, 128, 128, .50); --bubble-glow: rgba(255, 90, 90, .18); }
+    #bubble[data-tone="sleep"]   { --bubble-edge: rgba(130, 150, 200, .30); --bubble-glow: rgba(90, 110, 170, .08); color: #b8c8e4; }
+    #bubble[data-tone="calm"]    { --bubble-edge: rgba(137, 203, 255, .30); --bubble-glow: rgba(58, 148, 238, .16); }
+    @media (prefers-reduced-motion: reduce) {
+      #bubble, #bubbleMeasure, .bubble-action { transition: none; }
+    }
+    #busy-dot {
+      position: absolute; right: 14%; top: 12%; width: clamp(9px, 2.4vw, 20px); height: clamp(9px, 2.4vw, 20px);
+      border-radius: 50%; background: #ff4d4f; border: 1.5px solid rgba(255,255,255,0.95);
+      box-shadow: 0 0 6px rgba(255,77,79,0.8);
+      opacity: 0; transition: opacity 220ms ease; pointer-events: none;
+    }
+    #busy-dot.on { opacity: 1; }
+    #hud {
+      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+      display: none; padding: clamp(2px, .9vw, 7px) clamp(6px, 1.8vw, 14px); border-radius: clamp(6px, 1.6vw, 12px);
+      background: rgba(10,24,44,0.62); color: #e6f6ff;
+      font-family: -apple-system, "PingFang SC", ui-monospace, monospace;
+      font-size: clamp(8.5px, 2.8vw, 20px); line-height: 1.3;
+      white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis;
+      text-align: center; letter-spacing: 0.2px; pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    #hud.show { display: block; }
+    #hud.busy { background: rgba(90,20,28,0.85); color: #ffe4e4; }
+    /* 情绪粒子：纯 CSS 形状 / 普通文字符号，不用 emoji */
+    #weatherCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; background: transparent;
+    }
+    #fx { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .fx {
+      position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+      pointer-events: none; will-change: transform, opacity;
+      animation: fxFloat var(--dur, 1100ms) cubic-bezier(.22,.68,.3,1) forwards;
+    }
+    .fx.dot  { border-radius: 50%; background: var(--c, #7fd4ff); box-shadow: 0 0 8px var(--c, #7fd4ff); }
+    .fx.star {
+      background: var(--c, #ffd76a);
+      clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    }
+    .fx.zzz, .fx.note, .fx.excl {
+      width: auto; height: auto; margin: 0; font: 700 15px/1 -apple-system, "PingFang SC", sans-serif;
+      color: var(--c, #8fb8ff); text-shadow: 0 1px 4px rgba(10,30,60,.25);
+    }
+    @keyframes fxFloat {
+      0%   { opacity: 0; transform: translate(0,0) scale(.5) rotate(0deg); }
+      18%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot)); }
+    }
+    /* 点击涟漪：一圈细环 + 内发光，从落点扩散，纯 CSS，不占渲染帧 */
+    .ripple {
+      position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+      border-radius: 50%; border: 1.5px solid rgba(96,206,255,.9);
+      box-shadow: 0 0 12px rgba(96,206,255,.55), inset 0 0 9px rgba(96,206,255,.28);
+      pointer-events: none; will-change: transform, opacity;
+      animation: rippleOut 640ms cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes rippleOut {
+      0%   { opacity: .95; transform: scale(.35); }
+      100% { opacity: 0; transform: scale(3.6); }
+    }
+    #petWorld { position: absolute; inset: 0; }
+    #ring {
+      position: absolute; inset: 0; pointer-events: none;
+      z-index: 2; opacity: 0; transition: opacity 120ms ease;
+      --ring-k: 1;
+    }
+    #ring.is-open { opacity: 1; }
+    #ring.is-reduced { transition: opacity 120ms linear; }
+    #ringOrbit { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+    #ringOrbit .ring-dust-drift { transform-box: view-box; }
+    #ring:not(.is-reduced) .ring-dust-drift {
+      animation: ringDustDrift 22s ease-in-out infinite alternate;
+    }
+    @keyframes ringDustDrift {
+      from { transform: rotate(-1.1deg); }
+      to   { transform: rotate(1.1deg); }
+    }
+    #ring.is-reduced .ring-dust-drift { animation: none; }
+    #ringOrbit .ring-dust-wash,
+    #ringOrbit .ring-dust-stars { opacity: 0.72; transition: opacity 280ms ease; }
+    #ring.has-hover .ring-dust-wash,
+    #ring.has-hover .ring-dust-stars { opacity: 1; }
+    /* 开环仪式：轨道自 210° 缺口顺时针描出来，星点稍后淡入；不用整圆淡入糊上去。 */
+    #ring:not(.is-reduced) #ringOrbit .ring-dust-wash {
+      stroke-dasharray: var(--ring-arc, 100);
+      stroke-dashoffset: var(--ring-arc, 100);
+      animation: ringDraw 360ms cubic-bezier(.22,.61,.36,1) 20ms forwards,
+                 ringBandSettle 560ms ease-out 20ms both;
+    }
+    /* 描边时先亮、描完落回常态的极淡星尘；两条路径用各自的收尾透明度。 */
+    #ring:not(.is-reduced) #ringOrbit .ring-dust-wash-silver {
+      animation: ringDraw 360ms cubic-bezier(.22,.61,.36,1) 20ms forwards,
+                 ringBandSettleSilver 560ms ease-out 20ms both;
+    }
+    #ring.is-reduced #ringOrbit .ring-dust-wash { stroke-dasharray: none; stroke-dashoffset: 0; }
+    @keyframes ringDraw { to { stroke-dashoffset: 0; } }
+    @keyframes ringBandSettle { 0% { stroke-opacity: .55; } 55% { stroke-opacity: .16; } 100% { stroke-opacity: .045; } }
+    @keyframes ringBandSettleSilver { 0% { stroke-opacity: .20; } 100% { stroke-opacity: .07; } }
+    #ring:not(.is-reduced) #ringOrbit .ring-dust-stars { animation: ringStarsIn 320ms ease 150ms backwards; }
+    @keyframes ringStarsIn { from { opacity: 0; } to { opacity: .72; } }
+    /* 星核：开场在头部点亮的一颗星，外圈一层细涟漪；纯 CSS，不占渲染帧。 */
+    #ringCore {
+      --ring-core-size: clamp(18px, calc(18px * var(--ring-k, 1)), 56px);
+      position: absolute; width: var(--ring-core-size); height: var(--ring-core-size);
+      margin: calc(var(--ring-core-size) * -0.5) 0 0 calc(var(--ring-core-size) * -0.5);
+      pointer-events: none; z-index: 0;
+    }
+    #ringCore::before {
+      content: ""; position: absolute; inset: 0; opacity: 0;
+      background: radial-gradient(circle, rgba(255,255,255,.98) 0 12%, rgba(190,236,255,.95) 30%,
+        rgba(127,212,255,.55) 58%, rgba(127,212,255,0) 76%);
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      filter: drop-shadow(0 0 6px rgba(127, 212, 255, .85));
+      transform: rotate(0deg) scale(.4);
+    }
+    #ringCore::after {
+      content: ""; position: absolute; inset: -10px; border-radius: 50%; opacity: 0;
+      border: 1.5px solid rgba(190, 236, 255, 0.88);
+      box-shadow: 0 0 22px rgba(127, 212, 255, 0.5), inset 0 0 12px rgba(127, 212, 255, 0.28);
+      transform: scale(.5);
+    }
+    #ringCore.flare::before { animation: ringCoreFlare 420ms cubic-bezier(.16,1,.3,1) forwards; }
+    #ringCore.flare::after { animation: ringCoreRipple 560ms cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes ringCoreFlare {
+      0%   { opacity: 0; transform: rotate(-30deg) scale(.3); }
+      20%  { opacity: 1; transform: rotate(0deg) scale(1.05); }
+      55%  { opacity: .9; transform: rotate(18deg) scale(1.15); }
+      100% { opacity: 0; transform: rotate(45deg) scale(1.8); }
+    }
+    @keyframes ringCoreRipple {
+      0%   { opacity: 0; transform: scale(.45); }
+      16%  { opacity: .95; }
+      100% { opacity: 0; transform: scale(2.6); }
+    }
+    /* 关环：卫星沿入场原路收回星核，轨道同时淡掉，再交给窗口缩回。 */
+    #ring.is-closing #ringOrbit,
+    #ring.is-closing #ringLabel,
+    #ring.is-closing #ringHint,
+    #ring.is-closing #ringCore { opacity: 0; transition: opacity 150ms ease; }
+    #ringSlots { position: absolute; inset: 0; pointer-events: none; transition: opacity 140ms ease; }
+    /* 光标离开环：整环先压暗，作为「即将收起」的退场预告，而不是愣住 1s 再消失。 */
+    #ring.is-away #ringSlots { opacity: .5; }
+    #ring.is-away #ringOrbit .ring-dust-wash,
+    #ring.is-away #ringOrbit .ring-dust-stars { opacity: .4; }
+    #ring.is-away #ringHint, #ring.is-away #ringLabel { opacity: 0; }
+    .ring-sat {
+      position: absolute; transform: translate(-50%, -50%) scale(1);
+      border: 1px solid rgba(201, 214, 232, 0.55); border-radius: 50%;
+      background: rgba(8, 16, 30, 0.94); color: #7F9FB5;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0; pointer-events: auto; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      appearance: none;
+      /* --from-x/--from-y 由渲染器写成「槽位到环心」的向量：入场从星核飞出，收环沿原路收回。 */
+      --from-x: 0px; --from-y: 0px;
+      transition: transform 120ms cubic-bezier(.16,1,.3,1), border-color 120ms ease,
+        color 120ms ease, background 120ms ease, box-shadow 160ms ease, opacity 120ms ease;
+      /* 时长/延迟由 ring-layout 的 unfurlTiming 写进 inline style（顺时针错峰）。 */
+      animation: ringUnfurl 300ms cubic-bezier(.16,1.06,.3,1) backwards;
+    }
+    /* 记号的 transform 只缩放几何，描边宽度保持统一 1.6px，避免 icon 看起来忽粗忽细。 */
+    .ring-sat svg path, .ring-sat svg circle, .ring-sat svg ellipse,
+    .ring-sat svg rect, .ring-sat svg line { vector-effect: non-scaling-stroke; }
+    #ring.is-reduced .ring-sat { animation: ringFade 120ms linear both; transform: translate(-50%, -50%) scale(1); }
+    /* 收环是入场潮水的反向：缩回「轨道内侧」的起飞点（--from-*），和展开的第一帧重合。 */
+    #ring.is-closing .ring-sat { animation: ringFold 220ms cubic-bezier(.4,0,.65,1) forwards; }
+    @keyframes ringUnfurl {
+      0%   { opacity: 0; transform: translate(-50%, -50%) translate(var(--from-x), var(--from-y)) scale(.55) rotate(-10deg); }
+      45%  { opacity: 1; }
+      100% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg); }
+    }
+    /* 二级菜单换圈：旧图标缩没、新图标同时从「点」里弹出来，不是两套图标叠着淡。 */
+    .ring-sat.is-swap { animation: ringSwap 160ms cubic-bezier(.2,.9,.3,1) backwards; }
+    @keyframes ringSwap {
+      0%   { opacity: 0; transform: translate(-50%, -50%) scale(.16) rotate(-10deg); }
+      60%  { opacity: 1; }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+    .ring-sat.is-leaving { animation: ringSwapOut 150ms cubic-bezier(.4,0,.7,1) forwards; pointer-events: none; }
+    @keyframes ringSwapOut {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(.16) rotate(10deg); }
+    }
+    @keyframes ringFold {
+      0%   { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--out-x), var(--out-y)) scale(.45) rotate(-10deg); }
+    }
+    @keyframes ringFade {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-sat { animation: ringFade 120ms linear both; transform: translate(-50%, -50%) scale(1); }
+    }
+    .ring-sat.is-hover,
+    .ring-sat:focus-visible {
+      color: var(--ring-ink, #7FD4FF);
+      border-color: var(--ring-ink, #C9D6E8);
+      background: rgba(10, 20, 40, 0.96);
+      transform: translate(-50%, -50%) scale(1.12);
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(201, 214, 232, 0.34),
+        0 0 14px rgba(127, 212, 255, 0.30);
+    }
+    /* 手绘感双圈：偏移半像素的银线，不靠外发光。 */
+    .ring-sat.is-hover::before,
+    .ring-sat:focus-visible::before {
+      content: ""; position: absolute; inset: -3px;
+      border: 1px solid rgba(201, 214, 232, 0.58);
+      border-radius: 50%;
+      transform: rotate(-9deg) scale(1.03);
+      pointer-events: none;
+    }
+    .ring-sat.is-press { transform: translate(-50%, -50%) scale(.92); }
+    .ring-sat.is-ack {
+      color: var(--ring-ink, #7FD4FF);
+      border-color: var(--ring-ink, #7FD4FF);
+      background: rgba(10, 20, 40, 0.98);
+      box-shadow: 0 0 0 3px rgba(127, 212, 255, 0.22), 0 0 18px rgba(127, 212, 255, 0.34);
+    }
+    .ring-sat.is-refuse {
+      color: #FFB09A;
+      border-color: #E87042;
+      box-shadow: 0 0 0 3px rgba(232, 112, 66, 0.18);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-sat.is-hover, .ring-sat:focus-visible { transform: translate(-50%, -50%); }
+    }
+    .ring-sat.is-locked { color: #E87042; border-color: #E87042; }
+    .ring-sat.is-locked::after {
+      content: ""; position: absolute; right: 2px; bottom: 2px; width: 6px; height: 7px;
+      border: 1.2px solid #E87042; border-radius: 1px 1px 0 0;
+    }
+    .ring-sat.is-cool { opacity: .55; }
+    #ringLabel {
+      position: absolute; transform: translate(-50%, -120%);
+      padding: clamp(3px, calc(3px * var(--ring-k, 1)), 12px) clamp(8px, calc(8px * var(--ring-k, 1)), 26px);
+      border-radius: clamp(8px, calc(8px * var(--ring-k, 1)), 22px);
+      background: rgba(10, 20, 40, 0.92); color: #C9D6E8;
+      border: 1px solid rgba(201, 214, 232, 0.45);
+      font-family: -apple-system, "PingFang SC", sans-serif; font-weight: 500;
+      font-size: clamp(11px, calc(11px * var(--ring-k, 1)), 38px); line-height: 1.3;
+      letter-spacing: .2px; white-space: nowrap; max-width: 12em;
+      overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; pointer-events: none;
+      transition: opacity 90ms ease, border-color 90ms ease, color 90ms ease,
+        left 90ms cubic-bezier(.2,.8,.3,1), top 90ms cubic-bezier(.2,.8,.3,1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+    }
+    #ringLabel.show { opacity: 1; }
+    #ringLabel.is-flash { font-weight: 600; }
+    #ringLabel.tone-ok { color: #DFF4FF; border-color: rgba(127, 212, 255, 0.72); }
+    #ringLabel.tone-fail { color: #FFD6C6; border-color: rgba(232, 112, 66, 0.72); }
+    #ringHint {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: clamp(2px, calc(2px * var(--ring-k, 1)), 8px) clamp(7px, calc(7px * var(--ring-k, 1)), 20px);
+      border-radius: 999px;
+      color: rgba(223, 244, 255, 0.9);
+      background: rgba(10, 20, 40, 0.52);
+      border: 1px solid rgba(201, 214, 232, 0.18);
+      font-family: -apple-system, "PingFang SC", sans-serif; font-weight: 500;
+      font-size: clamp(11px, calc(11px * var(--ring-k, 1)), 34px); line-height: 1.2;
+      letter-spacing: .6px; white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity 140ms ease;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+    #ringHint.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="petWorld">
+    <div id="petLayer"><canvas id="petCanvas" tabindex="-1"></canvas></div>
+    <canvas id="weatherCanvas"></canvas>
+    <div id="busy-dot"></div>
+    <div id="hud"></div>
+    <div id="fx"></div>
+    <div id="bubble" role="status" aria-live="polite">
+      <div id="bubbleText" class="bubble-text" tabindex="-1"></div>
+      <div id="bubbleActions" class="bubble-actions"></div>
+    </div>
+    <div id="bubbleMeasure" aria-hidden="true">
+      <div class="bubble-text"></div>
+      <div class="bubble-actions"></div>
+    </div>
+    </div>
+    <div id="ring" hidden>
+      <div id="ringCore" aria-hidden="true"></div>
+      <svg id="ringOrbit" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="ringSlots"></div>
+      <div id="ringLabel"></div>
+      <div id="ringHint">悬停看名字</div>
+    </div>
+  </div>
+  <!-- UMD 经典脚本：Three / kernel / capabilities 仍挂全局，工程零运行时依赖。 -->
+  <!-- runtime 与 renderer.js 是 ESM；页面由 xpet:// 特权协议加载，避开 file:// 下模块 CORS 限制。 -->
+  <script src="../../../dist/vendor/renderer/three.min.js"></script>
+  <script src="../../../dist/vendor/renderer/pet-kernel.js"></script>
+  <script src="./weather-fx.js"></script>
+  <script src="./capabilities/viewport.js"></script>
+  <script src="./capabilities/renderer.js"></script>
+  <script src="./capabilities/telemetry.js"></script>
+  <script src="./capabilities/motion.js"></script>
+  <script src="./capabilities/awareness.js"></script>
+  <script src="./capabilities/mood.js"></script>
+  <script src="./capabilities/behavior.js"></script>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

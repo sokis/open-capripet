@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "frameSize": {
+    "w": 256,
+    "h": 256
+  },
+  "padding": 0,
+  "columns": 10,
+  "sheetFormat": "png",
+  "sheets": {
+    "idle": {
+      "file": "idle.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "ceb6058d1912f1bffb53e00e10be61b3be3d7ac213ce7e1273bc648ea6a60813",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "3b37832a26539b4ea006f94bad5e654275c3a24a11a120a51e26181671972934",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    },
+    "walk": {
+      "file": "walk.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "8f0b0afd5c4b2ff0dca67c5c16785c7b6cb13f83f11c67d9c45e94796d685384",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "eee91a89a380e990e4227407cc5ed7cbc3e8c719a273b08085139f6c0c7a2e8c",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    },
+    "drag": {
+      "file": "drag.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "d98e8d5544329d56f4eca6ead8d0284a43b425408a220f97bb74072104fb7d0e",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "d762ddd71519d93694884c36cd9ef72d5ebaef905e1aad7ccdbe23c210e66db8",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    },
+    "drop": {
+      "file": "drop.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "0f87bdbb058c2202c79f47532a4ebff57aef1ac3194390a10d8e7a811c317ce0",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "3189a34c46bed5e03b5fe4382b194a37d422d0f10abba2fbba98e5b3a5a62787",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    },
+    "sleep": {
+      "file": "sleep.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "61fe606f49f3ab137b8c187e99ec1b72b3f2bc0e294e6ca3181b226a229e9b66",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "a31d76cb18973292db8e9de51228044733df5903ca3654a5f326334de444b05a",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    }
+  },
+  "states": {
+    "idle": {
+      "fps": 8,
+      "loop": true,
+      "priority": 0,
+      "facing": "front",
+      "frames": 2,
+      "role": "idle"
+    },
+    "walk": {
+      "fps": 10,
+      "loop": true,
+      "priority": 1,
+      "facing": "front",
+      "frames": 2,
+      "role": "move"
+    },
+    "drag": {
+      "fps": 8,
+      "loop": true,
+      "priority": 8,
+      "facing": "front",
+      "frames": 2,
+      "role": "drag"
+    },
+    "drop": {
+      "fps": 8,
+      "loop": false,
+      "priority": 9,
+      "facing": "front",
+      "frames": 2,
+      "role": "drop",
+      "next": "idle"
+    },
+    "sleep": {
+      "fps": 4,
+      "loop": true,
+      "priority": 3,
+      "facing": "front",
+      "frames": 2
+    }
+  },
+  "roles": {
+    "idle": "idle",
+    "move": "walk",
+    "drag": "drag",
+    "drop": "drop"
+  },
+  "source": {
+    "packId": "trait-low",
+    "frameCount": 10,
+    "digest": "160f48ddbbebf3881f02397e202dee169c323b53764a9cbcb5bb0474e2982379"
+  }
+}

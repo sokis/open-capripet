@@ -1,0 +1,11 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/pet-assets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "小羯桌宠雪碧图构建/校验：从 packs/capricorn/source 源帧生成 packs/capricorn/sprites + v2 manifest，并提供逐像素 round-trip 校验。",
+  "scripts": {
+    "build": "python3 scripts/build_sprites.py",
+    "check": "python3 scripts/check_sprites.py"
+  }
+}

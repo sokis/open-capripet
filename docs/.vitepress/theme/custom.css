@@ -1,0 +1,52 @@
+:root {
+  --vp-c-brand-1: #176f75;
+  --vp-c-brand-2: #125e64;
+  --vp-c-brand-3: #0e5055;
+  --vp-c-brand-soft: rgb(23 111 117 / 12%);
+  --vp-c-bg: #f8faf9;
+  --vp-c-bg-alt: #f1f5f3;
+  --vp-c-bg-elv: #fcfdfc;
+  --vp-home-hero-name-color: #125e64;
+  --vp-font-family-base: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --vp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.dark {
+  --vp-c-brand-1: #6bc7c8;
+  --vp-c-brand-2: #91d7d5;
+  --vp-c-brand-3: #b3e4df;
+  --vp-c-brand-soft: rgb(107 199 200 / 16%);
+  --vp-c-bg: #101719;
+  --vp-c-bg-alt: #151f21;
+  --vp-c-bg-elv: #192326;
+  --vp-home-hero-name-color: #91d7d5;
+}
+
+.vp-doc em {
+  font-style: normal;
+}
+
+.VPNavBarTitle .VPImage,
+.VPHero .VPImage {
+  border-radius: 18%;
+}
+
+.VPHome .name,
+.VPHome .text {
+  letter-spacing: -0.02em;
+}
+
+.VPHome .tagline {
+  max-width: 620px;
+  line-height: 1.75;
+}
+
+.vp-doc th {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .vp-doc table {
+    font-size: 14px;
+  }
+}

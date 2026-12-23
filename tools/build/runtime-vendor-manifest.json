@@ -1,0 +1,101 @@
+{
+  "root": "apps/desktop/runtime/dist/vendor",
+  "artifacts": [
+    {
+      "file": "pet-core.cjs",
+      "sha": "pet-core.sha256",
+      "label": "内置包核心",
+      "source": "packages/pet-core"
+    },
+    {
+      "file": "pet-kernel.cjs",
+      "sha": "pet-kernel.cjs.sha256",
+      "label": "内核主进程",
+      "source": "packages/pet-kernel"
+    },
+    {
+      "file": "pet-plugins.cjs",
+      "sha": "pet-plugins.cjs.sha256",
+      "label": "插件安装器",
+      "source": "packages/pet-plugins"
+    },
+    {
+      "file": "pet-telemetry.cjs",
+      "sha": "pet-telemetry.cjs.sha256",
+      "label": "遥测规则",
+      "source": "packages/pet-telemetry"
+    },
+    {
+      "file": "pet-model-scheduler.cjs",
+      "sha": "pet-model-scheduler.cjs.sha256",
+      "label": "模型调度",
+      "source": "packages/pet-model-scheduler"
+    },
+    {
+      "file": "pet-body-contracts.cjs",
+      "sha": "pet-body-contracts.cjs.sha256",
+      "label": "Body 字段契约",
+      "source": "packages/contracts"
+    },
+    {
+      "file": "pi-agent.mjs",
+      "sha": "pi-agent.mjs.sha256",
+      "label": "AI 运行时",
+      "source": "packages/pet-agent"
+    },
+    {
+      "file": "renderer/pet-kernel.js",
+      "sha": "pet-kernel.js.sha256",
+      "label": "内核渲染器",
+      "source": "packages/pet-kernel"
+    },
+    {
+      "file": "renderer/pet-arbiter.js",
+      "sha": "pet-arbiter.js.sha256",
+      "label": "动作预算",
+      "source": "packages/pet-arbiter"
+    },
+    {
+      "file": "renderer/pet-intent-model.js",
+      "sha": "pet-intent-model.js.sha256",
+      "label": "意图仲裁",
+      "source": "packages/pet-intent-model"
+    },
+    {
+      "file": "renderer/pet-action-catalog.js",
+      "sha": "pet-action-catalog.js.sha256",
+      "label": "动作目录",
+      "source": "packages/pet-action-catalog"
+    },
+    {
+      "file": "renderer/pet-roam.js",
+      "sha": "pet-roam.js.sha256",
+      "label": "漫游感知",
+      "source": "packages/pet-roam"
+    },
+    {
+      "file": "renderer/pet-timing.js",
+      "sha": "pet-timing.js.sha256",
+      "label": "时间节奏",
+      "source": "packages/pet-timing"
+    },
+    {
+      "file": "renderer/pet-policy.js",
+      "sha": "pet-policy.js.sha256",
+      "label": "行为策略",
+      "source": "packages/pet-policy"
+    },
+    {
+      "file": "renderer/pet-render-util.js",
+      "sha": "pet-render-util.js.sha256",
+      "label": "渲染工具",
+      "source": "packages/pet-render-util"
+    },
+    {
+      "file": "renderer/three.min.js",
+      "sha": "three.min.js.sha256",
+      "label": "three.js 渲染库",
+      "source": "node_modules/three"
+    }
+  ]
+}

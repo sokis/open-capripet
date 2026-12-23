@@ -1,0 +1,28 @@
+name: public-boundary
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-boundary:
+    name: public-boundary
+    # 仅在本仓库执行公开内容边界检查。
+    if: github.repository == 'sokis/open-capripet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check public content boundary
+        run: |
+          node tools/security/check-public-boundary.mjs --history HEAD
+          node tools/security/check-disclosure.mjs --history HEAD

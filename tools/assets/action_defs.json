@@ -1,0 +1,147 @@
+{
+  "_note": "新动作定义：image_prompt 用于图生图首帧，video_prompt 用于图生视频。角色锚定词固定，保证全状态同一出身。",
+  "CHARACTER_ANCHOR": "Keep EXACTLY the same cute chibi capricorn pet character: fluffy white wool, spiral dark-blue horns with cyan glowing circuit runes, big starry-space eyes with blue gradient visor, pink round cheeks, dark navy futuristic armored jacket with cyan trim and hexagonal gem, blue mermaid fish tail. SAME character design, SAME proportions, SAME art style. Solid pure magenta background (#FF00FF), flat uniform color, no gradient, no shadow, no scenery. Full body visible, centered, front-facing, chibi proportions.",
+  "VIDEO_ANCHOR": "Keep the character design, proportions, colors and art style EXACTLY unchanged. Solid magenta background. Smooth looping animation, no camera movement, no scene change, no new objects. ",
+  "actions": [
+    {
+      "state": "poseidon",
+      "label": "海王降临",
+      "fps": 12,
+      "priority": 5,
+      "image_prompt": "The character stands heroically holding a glowing cyan trident, a cresting ocean wave behind it, tiny fish and bubbles around, confident proud expression, cyan energy aura.",
+      "video_prompt": "The character raises the glowing trident, a cresting wave surges behind, fish and bubbles swirl, the trident pulses with cyan light, confident proud expression. ",
+      "zh": ["三叉戟，听我号令！", "海王波塞冬，登场～", "浪花都听我的", "这片海域归我管", "举起三叉戟，气势拉满", "潮起潮落，尽在掌握"],
+      "en": ["Trident, obey my call!", "Poseidon has entered the chat", "The waves answer to me", "I rule these waters", "Trident raised, power maxed", "I command the tides"]
+    },
+    {
+      "state": "surf",
+      "label": "踏浪冲浪",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character rides a cyan ocean wave on a surfboard made of glowing blue crystal, arms out for balance, joyful excited expression, big splashes trailing behind.",
+      "video_prompt": "The character surfs forward on the glowing crystal surfboard, the wave flows and curls beneath, spray droplets fly, arms wobble for balance, tail sways with the motion, joyful expression. ",
+      "zh": ["冲浪时间到！", "浪来了，稳住～", "尾波漂亮吧", "海风好舒服", "看我踩浪花", "下一站，海滩！"],
+      "en": ["Surf time!", "Here comes a wave, steady~", "Nice trail behind me", "The sea breeze feels great", "Watch me ride the wave", "Next stop: the beach!"]
+    },
+    {
+      "state": "rapids",
+      "label": "激流勇进",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character rides a glowing orange inflatable ring down a steep turquoise water slide, splashing waves on both sides, excited laughing expression, spray and motion lines.",
+      "video_prompt": "The character shoots down the turquoise water slide on an orange inflatable ring, waves splash around, the slide curves, the character laughs excitedly, water spray trails. ",
+      "zh": ["抓稳啦，冲！", "这水道够陡吧", "水花糊一脸哈哈", "再来一趟！", "谁先到终点", "刺激～"],
+      "en": ["Hold on tight, go!", "This slide is steep", "Splash in my face haha", "One more run!", "Who reaches the end first", "Thrilling~"]
+    },
+    {
+      "state": "bubble",
+      "label": "吐泡泡",
+      "fps": 12,
+      "priority": 4,
+      "image_prompt": "The character blows colorful shimmering soap bubbles from its mouth, several iridescent bubbles floating around, curious delighted expression, one tiny bubble on the nose.",
+      "video_prompt": "The character blows a stream of iridescent soap bubbles that float upward and drift around, the bubbles shimmer and gently wobble, curious delighted expression, tiny breathing movements. ",
+      "zh": ["呼——好多泡泡", "抓一个送给你", "泡泡会发光诶", "这是我的新玩具", "噗，吹大了", "别戳破呀"],
+      "en": ["Whoosh, so many bubbles", "Catch one for you", "These bubbles glow", "My new toy", "Poof, made a big one", "Don't pop it!"]
+    },
+    {
+      "state": "fish",
+      "label": "钓鱼",
+      "fps": 12,
+      "priority": 4,
+      "image_prompt": "The character holds a fishing rod with a cyan line, a small fish biting at the hook, focused excited expression, water ripples around.",
+      "video_prompt": "The character holds the fishing rod, the line twitches as a little fish bites, the rod bends slightly, the character leans in with excited focused expression, ripples spread. ",
+      "zh": ["上钩啦！", "今天的鱼特别乖", "别跑，乖乖上钩", "今晚加菜咯", "嘘，等它靠近", "收获满满～"],
+      "en": ["Got a bite!", "The fish are so well-behaved today", "Don't run, come here", "Dinner is sorted", "Shh, wait for it", "Great catch~"]
+    },
+    {
+      "state": "heart",
+      "label": "比心",
+      "fps": 14,
+      "priority": 6,
+      "image_prompt": "The character makes a heart shape with both paws in front of its chest, big sparkling eyes, sweet shy smiling expression, tiny pink hearts floating around.",
+      "video_prompt": "The character forms a heart with both paws, the little floating hearts pulse and drift upward, the character gives a shy sweet smile and a tiny happy wiggle. ",
+      "zh": ["比个心送给你", "今天也要开心呀", "啵～", "你是最好的！", "收下这份心意", "嘿嘿，害羞了"],
+      "en": ["A heart for you", "Be happy today too", "Mwah~", "You're the best!", "Here, take this", "Hehe, I'm shy"]
+    },
+    {
+      "state": "spin",
+      "label": "转圈",
+      "fps": 16,
+      "priority": 6,
+      "image_prompt": "The character spins joyfully with arms spread wide, wool and tail flaring out from the spin, happy laughing expression, motion lines of sparkles around.",
+      "video_prompt": "The character spins around happily with arms out, the wool and fish tail flare outward from centrifugal motion, sparkles swirl along, joyful laughing expression, balanced landing. ",
+      "zh": ["转转转——", "头晕啦哈哈", "看我转几圈", "停！有点晕", "再来一次！", "哇哦，世界在转"],
+      "en": ["Spinning~", "I'm dizzy haha", "Watch me spin", "Stop! A bit dizzy", "One more time!", "Whoa, the world is spinning"]
+    },
+    {
+      "state": "portal",
+      "label": "时空穿梭",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character steps through a glowing cyan circular portal ring with swirling energy edges, one paw reaching into the portal, awed curious expression, star particles around.",
+      "video_prompt": "The glowing portal ring swirls with energy as the character reaches a paw in and leans through, star particles spiral around, the portal pulses gently, awed curious expression. ",
+      "zh": ["穿梭时空！", "目的地：未来", "这道门通向哪？", "坐稳，出发咯", "哇，好神奇", "下一秒见～"],
+      "en": ["Time travel!", "Destination: the future", "Where does this door lead?", "Hold on, let's go", "Wow, amazing", "See you next second~"]
+    },
+    {
+      "state": "summonfish",
+      "label": "召唤鱼群",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character raises both paws commanding a swirl of small colorful fish circling around it, magical cyan glow, proud pleased expression, bubbles and ripples.",
+      "video_prompt": "A school of small colorful fish swirls in a circular orbit around the character, the fish glide smoothly, the character commands with raised paws and a proud smile, bubbles drift. ",
+      "zh": ["鱼群，集合！", "都听我指挥", "数数有几条～", "海里我说了算", "列队！", "漂亮吧，我的鱼群"],
+      "en": ["Fish school, assemble!", "All under my command", "Count them~", "I rule the sea", "Formation!", "Beautiful, my fish school"]
+    },
+    {
+      "state": "weather",
+      "label": "天气控制",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character raises one paw summoning a small magical weather effect: a tiny rain cloud with lightning and raindrops above, curious powerful expression, cyan magic glow.",
+      "video_prompt": "A tiny rain cloud above the character rumbles with soft lightning and falling raindrops that shimmer, the character controls it with a raised paw, cyan magic glow pulses, curious powerful expression. ",
+      "zh": ["要下雨咯～", "看我呼风唤雨", "晴天还是雨天？", "闪电听我的", "收，放晴！", "天气我说了算"],
+      "en": ["It's going to rain~", "I command the weather", "Sunny or rainy?", "Lightning obeys me", "Clear up!", "I decide the weather"]
+    },
+    {
+      "state": "arsenal",
+      "label": "召唤武器",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character summons several glowing magical weapons (a trident, a spear, a shield) floating in orbit around it, arms raised, determined heroic expression, cyan energy trails.",
+      "video_prompt": "Several glowing magical weapons float in a slow orbit around the character, cyan energy trails swirl, the character raises its arms with a determined heroic expression, the weapons pulse with light. ",
+      "zh": ["武器库，展开！", "要哪个随便挑", "全套装备上身", "准备战斗～", "这把顺手！", "能量满格！"],
+      "en": ["Arsenal, deploy!", "Pick any one", "Full gear equipped", "Ready for battle~", "This one suits me", "Energy maxed!"]
+    },
+    {
+      "state": "friends",
+      "label": "召唤小伙伴",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character happily greets three tiny cute sea creature friends (a little octopus, a small crab, a tiny seahorse) gathered around it, waving paw, warm friendly expression.",
+      "video_prompt": "Three tiny cute sea creature friends gather around the character and bounce happily, the character waves a paw with a warm friendly smile, the little friends wiggle, bubbles float. ",
+      "zh": ["小伙伴们来啦！", "一起玩吧～", "介绍新朋友", "我们是海之队！", "人数到齐，出发", "有你们真好"],
+      "en": ["My friends are here!", "Let's play~", "Meet my new friends", "We're the sea team!", "All here, let's go", "Good to have you"]
+    },
+    {
+      "state": "beach",
+      "label": "沙滩城堡",
+      "fps": 12,
+      "priority": 4,
+      "image_prompt": "The character builds a small sandcastle with a tiny seashell decoration, one paw patting the sand, a little bucket nearby, focused proud expression, warm sunny feel.",
+      "video_prompt": "The character pats the sandcastle with one paw, adding a seashell decoration, steps back proud of the work, a small wave laps nearby, sunny warm atmosphere. ",
+      "zh": ["城堡完工！", "这是我的沙滩", "差个小旗子", "挖沙真好玩", "潮水别冲走呀", "来参观吗？"],
+      "en": ["Castle complete!", "This is my beach", "Just need a tiny flag", "Digging sand is fun", "Tide, don't wash it away", "Wanna visit?"]
+    },
+    {
+      "state": "bikini",
+      "label": "比奇堡",
+      "fps": 14,
+      "priority": 5,
+      "image_prompt": "The character stands in a cute cartoon underwater town square with a small pineapple-shaped house and a tiny mailbox, excited curious expression, cheerful bright mood.",
+      "video_prompt": "The character stands cheerfully in a tiny cartoon underwater town square, the pineapple house and mailbox bob gently, the character looks around excited and curious, bubbles drift by, bright cheerful mood. ",
+      "zh": ["欢迎来到比奇堡！", "我家在那边～", "今天去哪逛？", "海绵宝宝的老家", "这里真热闹", "邻居们都好友好"],
+      "en": ["Welcome to Bikini Bottom!", "My house is over there~", "Where to today?", "SpongeBob's hometown", "It's lively here", "Such nice neighbors"]
+    }
+  ]
+}

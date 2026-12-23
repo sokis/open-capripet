@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>小羯</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; }
+    body {
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 18vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    .mask {
+      position: fixed; inset: 0;
+      background: rgba(12, 20, 32, .38);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .box {
+      position: relative;
+      width: min(560px, 86vw);
+      background: rgba(249, 252, 255, .97);
+      border: 1px solid rgba(120, 158, 205, .22);
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(10, 20, 40, .35);
+      padding: 16px 18px 14px;
+    }
+    input {
+      width: 100%; border: 0; outline: none; background: transparent;
+      font-size: 20px; color: #16233a; padding: 4px 0;
+    }
+    input::placeholder { color: #8493a8; }
+    .hint { margin-top: 8px; font-size: 11px; color: #8493a8; }
+  </style>
+</head>
+<body>
+  <div class="mask" id="mask"></div>
+  <div class="box">
+    <input id="q" placeholder="和小羯说点什么…" autocomplete="off" spellcheck="false" />
+    <div class="hint">Enter 发送 · Esc 关闭</div>
+  </div>
+  <script src="./quickask.js"></script>
+</body>
+</html>

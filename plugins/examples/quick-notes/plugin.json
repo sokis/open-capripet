@@ -1,0 +1,20 @@
+{
+  "kind": "plugin",
+  "id": "quick-notes",
+  "name": "随手记",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "capabilities": [
+    "tray.contribution"
+  ],
+  "permissions": [
+    "tray.contribution",
+    "notify.bubble",
+    "plugin.storage",
+    "kernel.events",
+    "assistant.task"
+  ],
+  "author": "小羯",
+  "description": "没写时间的一句话变成稍后提醒；点托盘切换 10/30/60 分钟。"
+}

@@ -1,0 +1,298 @@
+name: governance
+
+env:
+  # 测试与提醒用例按项目默认时区 Asia/Shanghai 编写；固定 runner 时区，避免 UTC 机器误报。
+  TZ: Asia/Shanghai
+  # Windows runner 的 Python 默认 cp1252；脚本会输出中文日志，强制 UTF-8 避免 UnicodeEncodeError。
+  PYTHONUTF8: "1"
+  # runtime 的 Electron 二进制不走 pnpm 依赖安装（electron 44 无 postinstall），
+  # 由 `pnpm runtime:electron` 显式安装；默认 GitHub 源在部分网络不可达，统一走镜像。
+  ELECTRON_MIRROR: https://npmmirror.com/mirrors/electron/
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: governance-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    # 静态门禁；未随仓库包含可选素材时由脚本显式跳过对应源素材校验，
+    # 不会把「没运行」写成「通过」。
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install workspace and runtime dependencies
+        # pnpm test 会跑 apps/desktop/runtime/tests/**，其中会 require('electron')；
+        # 只装 workspace 依赖会让 static job 在干净机器上直接红灯。
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm runtime:electron
+      - name: Test, typecheck and build
+        run: pnpm test && pnpm typecheck && pnpm build && pnpm docs:build
+      - name: Check assets and generated files
+        run: |
+          pnpm sprites:check
+          pnpm pack:check packs/capricorn --assets
+          pnpm pack:gen:check
+          python tools/assets/art_check.py --all
+      - name: Audit workspace production dependencies
+        run: pnpm audit --prod --audit-level=high --registry=https://registry.npmjs.org
+
+  runtime:
+    needs: static
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r tools/requirements.txt
+      - name: Install workspace and runtime dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm runtime:electron
+      - name: Audit runtime dependencies
+        run: pnpm audit --audit-level=high --registry=https://registry.npmjs.org
+      - name: Build the real application
+        run: pnpm app:build
+        env:
+          PET_SIGN_MODE: dev
+          # tag v1.2.3 -> 1.2.3；workflow_dispatch / push 留空则用 runtime package.json
+          PET_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+      - name: Run public open-core runtime gates
+        if: github.repository == 'sokis/open-capripet'
+        # 与全量 runtime gate 同一条重试策略：macOS runner 的动效时序会偶发抖动，
+        # 失败项单独重跑一次；核心 smoke 的失败不能被静默吞掉。
+        run: |
+          set -o pipefail
+          log="$(mktemp)"
+          pnpm gate:smoke 2>&1 | tee "$log" || {
+            failed=$(grep -oE '\[gate-run\] [a-z0-9-]+ FAIL' "$log" | awk '{print $2}' | sort -u | tr '\n' ' ')
+            if [ -z "$failed" ]; then
+              exit 1
+            fi
+            echo "Retrying failed gates once: $failed"
+            node apps/desktop/scripts/gate.mjs $failed
+          }
+          rm -f "$log"
+      - name: Run all runtime gates
+        if: github.repository != 'sokis/open-capripet'
+        # GitHub 的 macOS runner 上部分动效/意图门禁有时序抖动；失败项只单独重跑一次，
+        # 真实回归仍会在两次运行中重复失败。日志放 mktemp，避免污染工作树。
+        run: |
+          set -o pipefail
+          log="$(mktemp)"
+          pnpm gate:all 2>&1 | tee "$log" || {
+            failed=$(grep -oE '\[gate-run\] [a-z0-9-]+ FAIL' "$log" | awk '{print $2}' | sort -u | tr '\n' ' ')
+            if [ -z "$failed" ]; then
+              exit 1
+            fi
+            echo "Retrying failed gates once: $failed"
+            node apps/desktop/scripts/gate.mjs $failed
+          }
+          rm -f "$log"
+      - name: Check working tree drift
+        run: git diff --exit-code && git diff --cached --exit-code
+      # 按「只在打 v* tag 时出包」的约定：日常 push 只跑门禁，不产出构建物。
+      # 产物统一落 release/<version>/<platform>-<arch>/（见 tools/build/release_layout.py）。
+      - name: Package development build
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        env:
+          PET_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+        # .app 已在上一步构建+签好，这里只归档（不重建、不改包内文件）
+        run: python3 tools/build/release.py --platform macos --skip-build
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        with:
+          name: xiaojie-macos-arm64-dev
+          path: |
+            release/*/macos-arm64/*.zip
+            release/*/macos-arm64/*.sha256
+            release/*/macos-arm64/BUILD_INFO.json
+          if-no-files-found: error
+          retention-days: 30
+
+  # ---- 打 v* tag 时构建三平台未签名开发包 ----
+  # macOS 包由上面的 runtime job 产出（同一份门禁通过的构建物）。
+  # 正式签名 + 公证版暂未启用：配置 MACOS_CERTIFICATE_P12 /
+  # MACOS_CERTIFICATE_PASSWORD / APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD /
+  # APPLE_TEAM_ID / PET_SIGN_IDENTITY 六个 secrets 后，把 runtime 的
+  # PET_SIGN_MODE 改成 release 并按 git 历史里的旧 release job 恢复
+  # notarytool 步骤即可。
+  package-windows:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: static
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install -r tools/requirements.txt
+          pnpm install --frozen-lockfile
+          pnpm runtime:electron
+      - name: Build vendored artifacts
+        # build_portable 复用 build_app 的包/vendor 硬闸门；pack-check 依赖 pet-core/dist。
+        run: pnpm core:vendor
+      - name: Build Windows package
+        run: python tools/build/release.py --platform windows --arch x64
+        env:
+          PET_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaojie-windows-x64-dev
+          path: |
+            release/*/windows-x64/*.zip
+            release/*/windows-x64/*.sha256
+            release/*/windows-x64/BUILD_INFO.json
+          if-no-files-found: error
+          retention-days: 30
+
+  package-linux:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: static
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.24.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install -r tools/requirements.txt
+          pnpm install --frozen-lockfile
+          pnpm runtime:electron
+      - name: Build vendored artifacts
+        run: pnpm core:vendor
+      - name: Build Linux (UOS) package
+        run: python tools/build/release.py --platform linux --arch x64
+        env:
+          PET_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaojie-linux-x64-dev
+          path: |
+            release/*/linux-x64/*.tar.gz
+            release/*/linux-x64/*.sha256
+            release/*/linux-x64/BUILD_INFO.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [runtime, package-windows, package-linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      # 发布说明的唯一真源在 docs/releases/<tag>.md（没有时回退到通用说明）。
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # vX.Y.Z 是正式版；带后缀（如 v1.2.3-beta.1）保持 prerelease。
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            channel="stable"
+          else
+            channel="prerelease"
+          fi
+
+          notes_file="docs/releases/${TAG}.md"
+          if [ ! -f "$notes_file" ]; then
+            notes_file="release-notes.md"
+            cat > "$notes_file" <<'EOF'
+          自动构建的未签名开发包（macOS arm64 / Windows x64 / Linux x64）。
+          未签名、未公证，仅用于测试；正式签名版尚未启用。
+
+          - macOS 首次打开：右键 → 打开；仍被拦时执行 xattr -dr com.apple.quarantine 小羯桌宠.app
+          - Windows 首次运行会出现 SmartScreen 提示，选择「更多信息 → 仍要运行」
+          - Linux/UOS：解压后 ./xiaojie-pet；若报 SUID sandbox 错误，加 --no-sandbox
+          EOF
+          fi
+
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            if [ "$channel" = "stable" ]; then
+              gh release create "$TAG" -R "$REPO" --title "小羯桌宠 $TAG" --notes-file "$notes_file" --latest
+            else
+              gh release create "$TAG" -R "$REPO" --title "小羯桌宠 $TAG" --notes-file "$notes_file" --prerelease
+            fi
+          fi
+          # release/ 的布局是多层目录（<version>/<platform>-<arch>/），先摊平再上传；
+          # 三个平台都叫 BUILD_INFO.json，必须按平台改名，否则 Release 资产同名互相覆盖。
+          mkdir -p upload
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              */BUILD_INFO.json)
+                # 不依赖 artifact 解压后的目录层级，直接读 BUILD_INFO 的平台字段
+                plat=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("%s-%s" % (d.get("platform","unknown"), d.get("architecture","unknown")))' "$f")
+                cp "$f" "upload/${plat}-build-info.json"
+                ;;
+              *) cp "$f" upload/ ;;
+            esac
+          done < <(find release-assets -type f -print0)
+          gh release upload "$TAG" upload/* -R "$REPO" --clobber

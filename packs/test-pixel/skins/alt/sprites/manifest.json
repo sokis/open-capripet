@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "frameSize": {
+    "w": 256,
+    "h": 256
+  },
+  "padding": 0,
+  "columns": 10,
+  "sheetFormat": "png",
+  "sheets": {
+    "idle": {
+      "file": "idle.png",
+      "width": 2560,
+      "height": 256,
+      "columns": 10,
+      "rows": 1,
+      "frames": [
+        {
+          "index": 0,
+          "source": "frame_000.png",
+          "sha256": "c7e512d89154655f843870e57335219287285d912d755328fe7c3e0e1bf364c7",
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 1,
+          "source": "frame_001.png",
+          "sha256": "601858443fb97cb206ea3c7b72f77cf6b362114aa9d946cd558e86f3b816fd32",
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        {
+          "index": 2,
+          "source": "frame_002.png",
+          "sha256": "5c087ffa856627042435994701b4f17bbdff08557fbef543a579e7a999e4c8e3",
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      ]
+    }
+  },
+  "states": {
+    "idle": {
+      "fps": 8,
+      "loop": true,
+      "priority": 0,
+      "facing": "front",
+      "frames": 3,
+      "role": "idle"
+    }
+  },
+  "roles": {
+    "idle": "idle",
+    "move": "walk",
+    "drag": "drag",
+    "drop": "drop"
+  },
+  "source": {
+    "packId": "test-pixel",
+    "frameCount": 3,
+    "digest": "9d36db10f09894162ca9dcd064d209d5a57b487357b928ed4541d6e692916f39"
+  }
+}

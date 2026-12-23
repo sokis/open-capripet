@@ -1,0 +1,18 @@
+{
+  "license": "SEE LICENSE IN LICENSE",
+  "name": "@xpet/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "小羯桌宠单一类型真源：动画状态、朝向、雪碧图 manifest、IPC 通道。运行时配置真值仍在 apps/desktop/runtime/src/renderer/config.json，本包只描述形状并提供校验函数。",
+  "exports": {
+    ".": "./src/index.ts",
+    "./body": "./src/body.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

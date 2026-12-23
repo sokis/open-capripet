@@ -1,0 +1,180 @@
+{
+  "kind": "plugin",
+  "id": "focus-timer",
+  "name": "专注教练",
+  "version": "2.0.0",
+  "apiVersion": 1,
+  "main": "main.js",
+  "author": "小羯",
+  "description": "带清单面板的专注教练：管理待专注任务、开始/结束专注、到点与休息提醒，还能让 Bot 帮你加任务。",
+  "capabilities": [
+    "tray.contribution",
+    "notify.bubble",
+    "plugin.settings",
+    "plugin.storage",
+    "plugin.timer",
+    "assistant.task"
+  ],
+  "permissions": [
+    "tray.contribution",
+    "notify.bubble",
+    "plugin.settings",
+    "plugin.storage",
+    "plugin.timer",
+    "assistant.task"
+  ],
+  "settings": [
+    {
+      "key": "focusMinutes",
+      "label": "专注时长",
+      "type": "select",
+      "default": "25",
+      "options": [
+        { "value": "15", "label": "15 分钟" },
+        { "value": "25", "label": "25 分钟" },
+        { "value": "45", "label": "45 分钟" },
+        { "value": "60", "label": "60 分钟" }
+      ],
+      "help": "托盘与面板开始专注时的默认时长；Bot 可临时指定 1–240 分钟"
+    },
+    {
+      "key": "breakMinutes",
+      "label": "休息时长",
+      "type": "number",
+      "default": 5,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "分钟",
+      "help": "专注自然结束后，隔这么久提醒你回来"
+    },
+    {
+      "key": "cheer",
+      "label": "气泡鼓励",
+      "type": "boolean",
+      "default": true,
+      "help": "开始/结束专注、休息结束时让宠物冒个泡"
+    }
+  ],
+  "panel": [
+    {
+      "id": "focus",
+      "label": "专注",
+      "kind": "list",
+      "zone": "pet",
+      "order": 30,
+      "command": "focusPanel"
+    },
+    {
+      "id": "newtask",
+      "label": "新任务",
+      "kind": "form",
+      "zone": "pet",
+      "order": 31,
+      "command": "addFocusTask",
+      "submitLabel": "创建",
+      "fields": [
+        {
+          "key": "title",
+          "label": "任务标题",
+          "type": "text",
+          "required": true,
+          "maxLength": 60,
+          "placeholder": "比如：写完周报",
+          "help": "写一件具体、能一次做完的事"
+        },
+        {
+          "key": "dueMin",
+          "label": "多久后提醒",
+          "type": "number",
+          "min": 1,
+          "max": 1440,
+          "step": 1,
+          "placeholder": "留空不限时",
+          "help": "填 1–1440 分钟；到点后任务仍保留，由你决定何时完成"
+        },
+        {
+          "key": "startNow",
+          "label": "创建后立即开始专注",
+          "type": "boolean",
+          "default": true,
+          "help": "当前已有专注时只创建任务，不会打断"
+        }
+      ]
+    }
+  ],
+  "contributions": {
+    "commands": [
+      { "id": "focusPanel", "label": "读取专注面板" },
+      { "id": "addFocusTask", "label": "添加专注任务" },
+      { "id": "startFocus", "label": "开始专注" },
+      { "id": "finishFocus", "label": "结束专注" },
+      { "id": "focusStatus", "label": "查看专注状态" },
+      { "id": "completeFocusTask", "label": "完成专注任务" }
+    ],
+    "botTools": [
+      {
+        "id": "focusStatus",
+        "label": "查看专注状态",
+        "description": "查看专注教练的当前状态：是否正在专注、还剩多少分钟、有哪些待专注任务，以及默认专注/休息时长。",
+        "command": "focusStatus",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "id": "startFocus",
+        "label": "开始专注",
+        "description": "开始一次专注。可以指定已有未完成任务、按标题复用/新建任务，或开启一个无任务专注；已经在专注中时会失败，需先结束。",
+        "command": "startFocus",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "taskId": { "type": "string", "description": "未完成任务的 id（可先用 focusStatus 查询）；优先于 title" },
+            "title": { "type": "string", "description": "任务标题：同名未完成任务会复用，否则新建；都不传则开启无任务专注" },
+            "durationMin": { "type": "number", "minimum": 1, "maximum": 240, "description": "本次专注的分钟数（1–240）；缺省用设置里的专注时长" }
+          }
+        }
+      },
+      {
+        "id": "finishFocus",
+        "label": "结束专注",
+        "description": "提前结束当前进行中的专注。不会自动完成任务，也不会安排休息提醒。",
+        "command": "finishFocus",
+        "parameters": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "id": "addFocusTask",
+        "label": "添加专注任务",
+        "description": "创建一个待专注任务，可选多少分钟后提醒（dueMin）以及创建后是否立即开始专注（startNow）。",
+        "command": "addFocusTask",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "任务标题（1–80 字符）" },
+            "dueMin": { "type": "number", "minimum": 1, "maximum": 1440, "description": "多少分钟后提醒；不填表示不限时" },
+            "startNow": { "type": "boolean", "description": "创建后立即开始专注；当前已有专注时只建任务" }
+          },
+          "required": ["title"]
+        }
+      },
+      {
+        "id": "completeFocusTask",
+        "label": "完成专注任务",
+        "description": "把指定任务标记为完成；如果它正是当前正在专注的任务，会同时结束专注。",
+        "command": "completeFocusTask",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "taskId": { "type": "string", "description": "要完成的未完成任务 id（可先用 focusStatus 查询）" }
+          },
+          "required": ["taskId"]
+        }
+      }
+    ]
+  }
+}
