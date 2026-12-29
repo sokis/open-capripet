@@ -30,7 +30,8 @@ test("TTS 用 output 模式写出音频文件（不发声）", async () => {
   const r = tts.speak("你好", { output: out });
   assert.equal(r.ok, true);
   const deadline = Date.now() + 15000;
-  while (Date.now() < deadline && !fs.existsSync(out)) {
+  // say 是异步写文件的：先出现零字节文件，写完才超过阈值。
+  while (Date.now() < deadline && (!fs.existsSync(out) || fs.statSync(out).size <= 1024)) {
     await new Promise((resolve) => setTimeout(resolve, 120));
   }
   assert.equal(fs.existsSync(out), true, "say 没有产出文件");
