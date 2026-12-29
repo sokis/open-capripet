@@ -25,7 +25,9 @@ jobs:
   static:
     # 静态门禁；未随仓库包含可选素材时由脚本显式跳过对应源素材校验，
     # 不会把「没运行」写成「通过」。
-    runs-on: macos-15
+    # GitHub 托管的 macOS arm64 runner 排队不可用时，PR 和普通 push
+    # 使用 x64 池验证；tag 与 workflow_dispatch 仍走 arm64 发布路径。
+    runs-on: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/v'))) && 'macos-26-intel' || 'macos-15' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +64,8 @@ jobs:
 
   runtime:
     needs: static
-    runs-on: macos-15
+    # 与 static 相同：普通 PR/push 用 x64 池，tag 与手动出包保持 arm64。
+    runs-on: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/v'))) && 'macos-26-intel' || 'macos-15' }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
